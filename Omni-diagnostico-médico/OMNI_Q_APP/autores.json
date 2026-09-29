@@ -1,0 +1,38 @@
+[
+  {
+    "person_or_org": {
+      "tipo": "personal",
+      "family_name": "López Paz",
+      "given_name": "Lázaro"
+    },
+    "afiliaciones": [
+      {
+        "nombre": "Investigador Independiente, El Prat de Llobregat, Barcelona, España"
+      }
+    ]
+  },
+  {
+    "person_or_org": {
+      "tipo": "personal",
+      "family_name": "Smith",
+      "given_name": "Jane",
+      "identificadores": [
+        {
+          "scheme": "orcid",
+          "identificador": "0000-0002-1825-0097"
+        }
+      ]
+    },
+    "afiliaciones": [
+      {
+        "nombre": "CERN"
+      }
+    ]
+  },
+  {
+    "person_or_org": {
+      "tipo": "organizacional",
+      "nombre": "Gemini IA"
+    }
+  }
+]

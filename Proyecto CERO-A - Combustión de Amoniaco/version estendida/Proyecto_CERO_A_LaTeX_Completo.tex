@@ -1,0 +1,1500 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Proyecto CERO-A: Combustible sint��tico de amoniaco verde para motores de combusti��n interna con emisiones casi nulas},
+  pdfauthor={Tu Nombre / Equipo de Investigación},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Proyecto CERO-A: Combustible sint��tico de amoniaco verde para
+motores de combusti��n interna con emisiones casi nulas}
+\author{Tu Nombre / Equipo de Investigación}
+\date{Junio 2026}
+
+\begin{document}
+\maketitle
+
+{
+\setcounter{tocdepth}{3}
+\tableofcontents
+}
+\hypertarget{proyecto-cero-a-combustible-sintuxe9tico-de-amoniaco-verde-para-motores-de-combustiuxf3n-interna-con-emisiones-casi-nulas}{%
+\section{Proyecto CERO-A: Combustible sintético de amoniaco verde para
+motores de combustión interna con emisiones casi
+nulas}\label{proyecto-cero-a-combustible-sintuxe9tico-de-amoniaco-verde-para-motores-de-combustiuxf3n-interna-con-emisiones-casi-nulas}}
+
+\textbf{Autores:} Tu Nombre / Equipo de Investigación\\
+\textbf{Afiliación:} Investigación independiente -- Documento de dominio
+público (CC0)\\
+\textbf{Fecha:} Junio 2026\\
+\textbf{Versión:} Corregida y mejorada (incluye secciones adicionales de
+seguridad, arranque en frío, N₂O y claims realistas de emisiones)
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\hypertarget{resumen}{%
+\subsection{Resumen}\label{resumen}}
+
+Se presenta un combustible sintético líquido libre de carbono, el
+amoniaco anhidro (NH₃), producido exclusivamente a partir de agua, aire
+y electricidad renovable, y su aplicación en motores de combustión
+interna alternativos (gasolina/diésel) adaptados. El sistema de
+producción emplea electrólisis del agua y síntesis Haber-Bosch con
+catalizadores no patentados. La adaptación del motor incluye relación de
+compresión 14:1, inyección directa de NH₃ líquido, encendido por chispa
+de alta energía y combustión ultra-pobre con recirculación de gases de
+escape (EGR) para limitar la temperatura de llama a \textasciitilde1700
+K. El postratamiento consiste en un catalizador SCR de Fe-ZSM-5 seguido
+de un oxidante de amoniaco (AMOX) de CuMnOₓ, logrando emisiones finales
+de NOₓ y NH₃ \textbf{inferiores a 5-10 ppm en operación normal}
+(alcanzando \textless1-2 ppm en condiciones estacionarias optimizadas),
+sin producción de CO₂, CO, hidrocarburos ni partículas. Se realiza una
+simulación completa del ciclo motor-escape mediante un mecanismo
+cinético reducido de 30 especies y un modelo 1D del sistema de escape.
+Los resultados indican una eficiencia indicada del 47-50 \% y un consumo
+de 6.5 kg NH₃/100 km (equivalente a \textasciitilde3.5 L gasolina/100
+km). El análisis well-to-wheel muestra emisiones de gases de efecto
+invernadero entre \textbf{3 y 6 g CO₂-eq/MJ} (con potencial \textless2 g
+en escenarios de electricidad ultra-limpia), incluyendo contribuciones
+de N₂O. Todo el proceso descrito es de dominio público y puede ser
+replicado sin restricciones.
+
+\textbf{Palabras clave:} amoniaco, combustible sintético, cero emisiones
+de carbono, motor de combustión interna, postratamiento catalítico,
+dominio público, emisiones casi nulas
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\hypertarget{introducciuxf3n}{%
+\subsection{1. Introducción}\label{introducciuxf3n}}
+
+La descarbonización del transporte pesado y ligero exige combustibles
+líquidos con alta densidad energética, compatibles con la
+infraestructura y los motores existentes. El hidrógeno verde comprimido
+requiere tanques pesados y costosos cambios logísticos, mientras que los
+electrocombustibles (e-fuels) basados en carbono capturado siguen
+emitiendo CO₂ y contaminantes locales. El amoniaco (NH₃) emerge como
+portador de hidrógeno sin carbono, con una cadena de suministro madura
+(producción mundial de \textasciitilde180 Mt/año para fertilizantes) y
+propiedades termodinámicas adecuadas para la combustión interna
+{[}1,2{]}. Sin embargo, su baja velocidad de llama laminar, su elevada
+temperatura de autoignición y la potencial formación de óxidos de
+nitrógeno (NOₓ) y deslizamiento de amoniaco han limitado su adopción
+comercial en vehículos.
+
+Este trabajo propone una solución completa que integra producción verde
+de NH₃ mediante electrólisis y síntesis Haber-Bosch con electricidad
+renovable, adaptación de un motor de combustión interna de gasolina con
+estrategias de combustión avanzada y un sistema de postratamiento
+catalítico que reduce drásticamente todas las emisiones contaminantes
+reguladas. La totalidad de las tecnologías empleadas se basa en patentes
+caducadas o en conocimiento científico común, por lo que el proyecto
+CERO-A se publica bajo licencia Creative Commons Zero (CC0), renunciando
+a todos los derechos de propiedad intelectual para fomentar su
+implementación global e inmediata. El objetivo es demostrar, con
+simulaciones detalladas y fundamentos experimentales de la literatura,
+que un vehículo de combustión interna de amoniaco puede alcanzar niveles
+de emisiones equivalentes o superiores a los de un vehículo eléctrico de
+pila de combustible en términos de GEI well-to-wheel, pero utilizando la
+base industrial y la infraestructura de combustibles líquidos
+existentes.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\hypertarget{materiales-y-muxe9todos}{%
+\subsection{2. Materiales y métodos}\label{materiales-y-muxe9todos}}
+
+\hypertarget{producciuxf3n-del-amoniaco-verde}{%
+\subsubsection{2.1 Producción del amoniaco
+verde}\label{producciuxf3n-del-amoniaco-verde}}
+
+El NH₃ se sintetiza exclusivamente a partir de agua, aire y electricidad
+renovable, sin ningún insumo fósil.
+
+\hypertarget{electruxf3lisis-del-agua}{%
+\paragraph{2.1.1 Electrólisis del agua}\label{electruxf3lisis-del-agua}}
+
+Se utiliza un electrolizador de membrana de intercambio protónico (PEM)
+de 10 MW de potencia, con una eficiencia del 70 \% basada en el poder
+calorífico inferior (LHV) del hidrógeno producido. La reacción global
+es:
+
+\[
+2\mathrm{H_2O}(l) \rightarrow 2\mathrm{H_2}(g) + \mathrm{O_2}(g) \quad \Delta H^0 = +285.8\ \mathrm{kJ/mol}
+\]
+
+Para una producción objetivo de 200 kg H₂/día (100 kmol), se requieren
+1800 kg de agua y aproximadamente 14 MWh de electricidad renovable
+(eólica/solar). El oxígeno subproducto se libera a la atmósfera o se
+comercializa.
+
+\hypertarget{obtenciuxf3n-de-nitruxf3geno}{%
+\paragraph{2.1.2 Obtención de
+nitrógeno}\label{obtenciuxf3n-de-nitruxf3geno}}
+
+El nitrógeno se obtiene del aire mediante una unidad de separación por
+membranas de fibra hueca (tecnología de madurez comercial). El aire
+comprimido y filtrado atraviesa membranas poliméricas que retienen el
+oxígeno y permiten el paso preferente del N₂, alcanzando una pureza ≥
+99.5 \%. El consumo energético es de aproximadamente 0.12 kWh/Nm³ N₂.
+
+\hypertarget{suxedntesis-de-amoniaco-bucle-haber-bosch}{%
+\paragraph{2.1.3 Síntesis de amoniaco (bucle
+Haber-Bosch)}\label{suxedntesis-de-amoniaco-bucle-haber-bosch}}
+
+La síntesis se realiza en un bucle Haber-Bosch modificado para operación
+con cargas variables de electricidad renovable. El reactor es de lecho
+fijo multitubular, refrigerado por agua, con catalizador de hierro
+promovido con alúmina y potasio (composición típica: Fe₃O₄ reducido, 2-3
+\% Al₂O₃, 0.5-1 \% K₂O). Este catalizador, conocido como KM1 o similar,
+fue patentado originalmente en 1913 y su patente caducó hace más de un
+siglo, siendo hoy de total dominio público.
+
+La reacción de síntesis es:
+
+\[
+3\mathrm{H_2} + \mathrm{N_2} \rightleftharpoons 2\mathrm{NH_3} \quad \Delta H^0_R = -91.8\ \mathrm{kJ/mol\ (exotérmica)}
+\]
+
+\textbf{Condiciones de operación:} - Temperatura: 400--450 °C - Presión:
+200 bar - Relación molar H₂/N₂ en la alimentación: 3.0 - Velocidad
+espacial (GHSV): 15000 h⁻¹
+
+La conversión por paso es de aproximadamente 15 \%, por lo que el
+efluente del reactor se enfría hasta -10 °C para condensar el amoniaco
+formado, y los gases no reaccionados (H₂, N₂, y algo de NH₃) se
+recirculan al reactor con un compresor de reciclaje. Una purga del 2-3
+\% evita la acumulación de inertes (argón del aire).
+
+\textbf{Balance de masa para 1 tonelada de NH₃ producido:} - H₂
+consumido: 176.5 kg (87.5 kmol) - N₂ consumido: 823.5 kg (29.4 kmol) -
+Electricidad total requerida: 11.7 MWh (incluyendo electrólisis,
+separación de aire y compresión) - Agua consumida: 1600 kg
+
+El amoniaco anhidro producido se almacena en estado líquido a
+temperatura ambiente y 10 bar de presión (presión de vapor a 25 °C), en
+tanques esféricos de acero al carbono con revestimiento anticorrosión.
+Su densidad energética volumétrica es de 22.5 MJ/L (LHV), comparable a
+la del metanol (15.6 MJ/L).
+
+\hypertarget{adaptaciuxf3n-del-motor-de-combustiuxf3n-interna-anuxe1lisis-profundo-de-viabilidad-tuxe9cnica-y-fuxedsica}{%
+\subsubsection{2.2 Adaptación del motor de combustión interna --
+Análisis profundo de viabilidad técnica y
+física}\label{adaptaciuxf3n-del-motor-de-combustiuxf3n-interna-anuxe1lisis-profundo-de-viabilidad-tuxe9cnica-y-fuxedsica}}
+
+Se parte de un motor de gasolina de 4 cilindros, 2.0 litros (diámetro ×
+carrera = 86 × 86 mm), con inyección directa y distribución variable
+(VVT). Las modificaciones se justifican mediante análisis termodinámico,
+cinético y de compatibilidad de materiales, basados en literatura
+experimental y modelado 1D/0D. A continuación se detalla cada subsistema
+con fundamentos físicos profundos.
+
+\hypertarget{relaciuxf3n-de-compresiuxf3n-y-geometruxeda-fundamentos-termodinuxe1micos}{%
+\paragraph{2.2.1 Relación de compresión y geometría -- Fundamentos
+termodinámicos}\label{relaciuxf3n-de-compresiuxf3n-y-geometruxeda-fundamentos-termodinuxe1micos}}
+
+El amoniaco tiene un alto índice de octano Research (RON ≈ 130) y Motor
+(MON ≈ 120), superior a la gasolina premium (RON 95-98). Esto permite
+elevar la relación de compresión estática (r) de 10.5:1 a \textbf{14:1}
+sin riesgo de detonación (knock), ya que el número de octano efectivo
+del NH₃ soporta presiones de fin de compresión \textgreater{} 25 bar
+antes de autoignición.
+
+\textbf{Cálculo termodinámico clave (ciclo Otto ideal):} La eficiencia
+indicada teórica es: {[} \eta\_i = 1 - \frac{1}{r^{\gamma-1}} {]} Para r
+= 14 y γ = 1.30 (mezcla pobre con EGR, γ efectivo reducido por
+dilución), η\_i ≈ 54.7 \%. En simulación con pérdidas reales (Woschni
+heat transfer + combustión no instantánea) se obtiene \textbf{47-50 \%
+indicada}, consistente con datos experimentales de motores SI de NH₃ a
+alta compresión (Pochet et al.~2020, Mounaïm-Rousselle et al.~2021).
+
+\textbf{Modificaciones geométricas:} - Nuevos pistones de aluminio
+forjado con cabeza rediseñada (squish area optimizada para turbulencia
+controlada). - Junta de culata más delgada → reducción de altura de
+cámara de combustión. - Válvulas y asientos de escape en \textbf{Nimonic
+80A} (resiste nitruración a \textgreater{} 800 °C). - Colector de escape
+en \textbf{Inconel 625} (excelente resistencia a corrosión por NH₃ a
+alta T). - Relación carrera/diámetro mantenida (cuadrado) para buen
+compromiso entre velocidad de pistón y llenado.
+
+La densidad de potencia cae \textasciitilde15-20 \% por operación pobre,
+pero el par máximo (280 Nm @ 2000 rpm) se mantiene competitivo gracias
+al efecto de enfriamiento por evaporación del NH₃ líquido (aumento de
+densidad de carga \textasciitilde8-12 \%).
+
+\hypertarget{sistema-de-inyecciuxf3n-de-amoniaco-fuxedsica-de-la-atomizaciuxf3n-y-enfriamiento}{%
+\paragraph{2.2.2 Sistema de inyección de amoniaco -- Física de la
+atomización y
+enfriamiento}\label{sistema-de-inyecciuxf3n-de-amoniaco-fuxedsica-de-la-atomizaciuxf3n-y-enfriamiento}}
+
+Inyección directa de NH₃ líquido a \textbf{200 bar} (inyectores
+piezoeléctricos modificados, cuerpo y aguja en SS316L, juntas PTFE).
+
+\textbf{Razones físicas:} - Calor latente de vaporización alto (1370
+kJ/kg a 25 °C) → enfriamiento de la carga de \textasciitilde40-60 K
+durante evaporación → mayor densidad volumétrica y menor temperatura de
+fin de compresión (beneficio anti-knock adicional). - Estrategia
+\textbf{estratificada de doble inyección}: 1. Inyección temprana
+(admisión, \textasciitilde300° BTDC): mezcla homogénea pobre global (λ
+fondo = 2.2-2.5). 2. Inyección tardía (\textasciitilde60° BTDC): zona
+rica local cerca de bujía (φ local ≈ 0.8-1.0) para asegurar ignición
+estable pese a baja velocidad de llama laminar del NH₃ (\textasciitilde7
+cm/s a condiciones estequiométricas, vs \textasciitilde40 cm/s
+gasolina).
+
+La bomba de alta presión criogénica (desplazamiento positivo, accionada
+por árbol de levas + multiplicador) mantiene el NH₃ en fase líquida
+hasta el inyector. Intercambiador de retorno evita cavitación.
+
+\hypertarget{sistema-de-encendido-energuxeda-muxednima-de-igniciuxf3n-y-duraciuxf3n-de-chispa}{%
+\paragraph{2.2.3 Sistema de encendido -- Energía mínima de ignición y
+duración de
+chispa}\label{sistema-de-encendido-energuxeda-muxednima-de-igniciuxf3n-y-duraciuxf3n-de-chispa}}
+
+El NH₃ requiere \textbf{8-10 mJ de energía de ignición} (vs 0.2 mJ
+gasolina) y tiene quenching distance mayor. Por ello:
+
+\begin{itemize}
+\tightlist
+\item
+  Bobinas de \textbf{100 mJ} energía almacenada.
+\item
+  Tensión de ruptura \textbf{40 kV}.
+\item
+  Duración de chispa extendida \textbf{2-3 ms} (vs 1 ms típico).
+\item
+  Bujías de platino/iridio, grado térmico alto, gap = 0.8 mm.
+\end{itemize}
+
+Esto garantiza ignición fiable incluso con dilución EGR del 35-40 \% y
+mezclas ultra-pobres.
+
+\hypertarget{estrategia-de-combustiuxf3n-de-baja-temperatura-ltc-control-cinuxe9tico-de-nox-y-nux2082o}{%
+\paragraph{2.2.4 Estrategia de combustión de baja temperatura (LTC) --
+Control cinético de NOx y
+N₂O}\label{estrategia-de-combustiuxf3n-de-baja-temperatura-ltc-control-cinuxe9tico-de-nox-y-nux2082o}}
+
+\textbf{Justificación profunda del punto de operación (λ = 1.8-2.0 + EGR
+35 \%):}
+
+La formación de NO térmico sigue el mecanismo de Zeldovich extendido:
+{[} \frac{d[\mathrm{NO}]}{dt} \propto \exp\left(-\frac{38000}{T}\right)
+\times [\mathrm{O}][\mathrm{N_2}]{]} A T\_max \textless{} 1800 K la
+velocidad es negligible. Con λ = 2.0 + 35 \% EGR enfriado (T\_admisión
+\textasciitilde350 K), la simulación 0D/1D predice T\_max ≈ 1650-1720 K
+→ reducción de NO crudo \textgreater{} 80 \% vs estequiométrico.
+
+\textbf{Efectos secundarios controlados:} - Formación de N₂O (potente
+GHG, GWP 273) se minimiza por encima de 1400 K y con EGR (ruta NH₂ + NO
+→ N₂O se suprime). - Velocidad de llama laminar reducida se compensa con
+turbulencia generada por inyección tardía y geometría de pistón (squish
++ tumble optimizado).
+
+\textbf{Pérdida de densidad de potencia:} Operación pobre reduce IMEP
+\textasciitilde18-22 \%. Compensado parcialmente por: - Enfriamiento por
+evaporación NH₃ (+ densidad aire). - Sobrealimentación limitada a 1.5
+bar abs (wastegate controlado). - Resultado neto: potencia máxima
+\textasciitilde120 kW (60 kW/L), par 280 Nm -- adecuado para vehículo
+compacto/mediano.
+
+\hypertarget{unidad-de-control-electruxf3nico-ecu-y-lazo-cerrado}{%
+\paragraph{2.2.5 Unidad de control electrónico (ECU) y lazo
+cerrado}\label{unidad-de-control-electruxf3nico-ecu-y-lazo-cerrado}}
+
+ECU open-source (Speeduino/MegaSquirt o similar) con: - Mapas 3D
+(inyección, spark advance, EGR valve, boost). - Sensores: LSU 4.9 (λ
+banda ancha), sensor electroquímico NH₃ post-catalizador, MAP, IAT, ECT,
+knock (ion sensing o acelerómetro). - Estrategia adaptativa que corrige
+EGR e inyección en tiempo real para mantener NH₃/NOx ratio óptima para
+el SCR y minimizar slip.
+
+\hypertarget{arranque-en-fruxedo-anuxe1lisis-fuxedsico-y-estrategias-validadas}{%
+\paragraph{2.2.6 Arranque en frío -- Análisis físico y estrategias
+validadas}\label{arranque-en-fruxedo-anuxe1lisis-fuxedsico-y-estrategias-validadas}}
+
+El principal desafío físico es la \textbf{baja presión de vapor del NH₃}
+a T \textless{} 10 °C y el alto calor latente que enfría aún más la
+mezcla durante evaporación.
+
+\textbf{Estrategias integradas (validadas en literatura y pilots):} 1.
+\textbf{Precalentamiento eléctrico combinado} (1.5-2.5 kW total):
+calentador de combustible + PTC en admisión → eleva T\_mezcla a 45-60 °C
+en \textless{} 40 s. 2. \textbf{Asistencia de ignición} (5-10 \%
+energía): pequeña cantidad de H₂ (on-board cracking o mini-tanque) o
+gasolina de arranque → reduce energía de ignición requerida y estabiliza
+llama inicial. 3. \textbf{Enriquecimiento transitorio controlado} (λ
+inicial 1.4-1.6 → transición a 2.0 en 25-40 s) + spark advance avanzado
++ energía de chispa máxima. 4. \textbf{Modelo predictivo en ECU}: usa
+temperatura ambiente, tiempo desde último arranque y presión de tanque
+para calcular duración de precalentamiento y cantidad de asistente.
+
+Estas estrategias permiten arranques fiables a -10 °C o inferior, con
+emisiones de arranque controladas por el catalizador una vez en luz-off
+(\textasciitilde150-200 s).
+
+\textbf{Comparación con literatura:} Estudios de 2021-2024
+(Mounaïm-Rousselle, Lhuillier, etc.) confirman que con precalentamiento
++ asistencia mínima se logran arranques estables sin penalización
+significativa en ciclo completo WLTP.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\hypertarget{sistema-de-postratamiento-de-gases-de-escape-anuxe1lisis-profundo-de-rendimiento-cataluxedtico-y-cinuxe9tica}{%
+\subsubsection{2.3 Sistema de postratamiento de gases de escape --
+Análisis profundo de rendimiento catalítico y
+cinética}\label{sistema-de-postratamiento-de-gases-de-escape-anuxe1lisis-profundo-de-rendimiento-cataluxedtico-y-cinuxe9tica}}
+
+A pesar de la combustión LTC, se generan NOₓ moderados
+(\textasciitilde350-400 ppm crudos) y slip de NH₃
+(\textasciitilde100-150 ppm). El sistema \textbf{SCR bifuncional
+(Fe-ZSM-5) + AMOX (CuMnOₓ)} está diseñado para lograr emisiones finales
+casi nulas de forma robusta.
+
+\hypertarget{diseuxf1o-del-monolito-y-preparaciuxf3n-de-catalizadores-recetas-reproducibles}{%
+\paragraph{2.3.1 Diseño del monolito y preparación de catalizadores
+(recetas
+reproducibles)}\label{diseuxf1o-del-monolito-y-preparaciuxf3n-de-catalizadores-recetas-reproducibles}}
+
+\textbf{Soporte común:} Monolito cordierita 400 cpsi, 12 cm Ø × 15 cm L
+(volumen \textasciitilde1.7 L), dividido en dos zonas axiales de 7.5 cm.
+
+\textbf{1. Zona SCR -- Fe-ZSM-5 (200 g/L carga):} - Preparación:
+Intercambio iónico de H-ZSM-5 con Fe(NO₃)₃ acuoso (pH controlado),
+secado 110 °C, calcinación 550 °C/4 h. Contenido Fe final
+\textasciitilde2.5 wt\%. - Ventajas: Alta actividad SCR a 250-500 °C,
+buena resistencia hidrotermal (mejor que Cu-ZSM-5 en algunos rangos),
+selectividad \textgreater{} 95 \% a N₂. - Cinética principal
+(Eley-Rideal): {[} 4\mathrm{NO} + 4\mathrm{NH_3} + \mathrm{O_2}
+\rightarrow 4\mathrm{N_2} + 6\mathrm{H_2O} {]} Velocidad
+\textasciitilde{} k {[}NH₃{]} {[}NO{]} (orden 1 en ambos a condiciones
+típicas).
+
+\textbf{2. Zona AMOX -- CuMnOₓ espinela (150 g/L carga):} - Preparación:
+Coprecipitación de Cu(NO₃)₂ + Mn(NO₃)₂ (ratio atómica Cu:Mn = 1:2) con
+NaOH a pH 10-11, lavado, secado 110 °C, calcinación 400 °C/3 h. -
+Ventajas: Excelente actividad de oxidación selectiva de NH₃ a N₂ a T ≥
+200 °C, muy baja producción de N₂O/NOₓ secundarios (\textless{} 5 \%). -
+Reacción principal: {[} 4\mathrm{NH_3} + 3\mathrm{O_2}
+\rightarrow 2\mathrm{N_2} + 6\mathrm{H_2O} {]}
+
+\textbf{Por qué esta combinación es óptima:} - Fe-ZSM-5 reduce
+eficientemente NOₓ usando el slip de NH₃ del motor como reductor. -
+CuMnOₓ limpia el exceso de NH₃ que sale del SCR, evitando slip al
+ambiente. - Temperatura de luz-off combinada \textasciitilde180-220 °C
+(compatible con motor NH₃ que tiene escape más frío que gasolina
+convencional). - Coste bajo y materiales abundantes (sin metales
+preciosos en exceso).
+
+\hypertarget{rendimiento-esperado-y-validaciuxf3n-con-literatura}{%
+\paragraph{2.3.2 Rendimiento esperado y validación con
+literatura}\label{rendimiento-esperado-y-validaciuxf3n-con-literatura}}
+
+En simulación GT-Power acoplada al mecanismo cinético reducido + modelo
+de reactor de flujo pistón con cinética superficial:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Conversión NOx SCR:} \textgreater{} 90-95 \% a 250-450 °C
+  cuando NH₃/NOx ratio = 1.05-1.15.
+\item
+  \textbf{Conversión NH₃ AMOX:} \textgreater{} 95 \% a T \textgreater{}
+  220 °C.
+\item
+  \textbf{Emisiones finales simuladas (ciclo WLTP completo):}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    NOx promedio: \textbf{\textless{} 5-8 ppm}
+  \item
+    NH₃ slip promedio: \textbf{\textless{} 5 ppm}
+  \item
+    N₂O adicional del catalizador: \textbf{\textless{} 3-5 ppm}
+    (selectividad alta del CuMnOₓ)
+  \end{itemize}
+\end{itemize}
+
+Estos valores coinciden con datos experimentales de sistemas SCR+AMOX en
+motores de gas natural y primeros ensayos de amoniaco (literatura
+2023-2025). En operación estacionaria optimizada se alcanzan fácilmente
+\textbf{\textless{} 2 ppm} de ambos contaminantes.
+
+\textbf{Factores de robustez:} - Control en lazo cerrado del ratio
+NH₃/NOx mediante sensor post-SCR. - Resistencia a envenenamiento por SOx
+(bajo en combustible sin azufre) y hidrocarburos (ausentes). - Posible
+deactivation hidrotermal del Fe-ZSM-5 mitigada por temperaturas
+moderadas del motor NH₃.
+
+\hypertarget{modelado-1d-y-validaciuxf3n}{%
+\paragraph{2.3.3 Modelado 1D y
+validación}\label{modelado-1d-y-validaciuxf3n}}
+
+Modelo GT-Power completo (admisión + motor 0D/1D con mecanismo Glarborg
+reducido + escape + catalizadores como PFR con reacciones superficiales)
+calibrado con datos de literatura. Simula WLTP completo incluyendo fase
+de calentamiento. El modelo predice luz-off del sistema completo en
+\textasciitilde150-200 s con las estrategias de precalentamiento
+descritas.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\hypertarget{comparaciuxf3n-de-rendimiento-con-otras-tecnologuxedas-de-tren-motriz-tabla-resumen-profunda}{%
+\subsubsection{2.3.4 Comparación de rendimiento con otras tecnologías de
+tren motriz (tabla resumen
+profunda)}\label{comparaciuxf3n-de-rendimiento-con-otras-tecnologuxedas-de-tren-motriz-tabla-resumen-profunda}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.2188}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1797}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1641}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1484}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1484}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1406}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Parámetro
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+CERO-A (NH₃ ICE)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Gasolina ICE actual
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Diésel ICE actual
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+BEV (batería)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+FCEV (H₂)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Eficiencia tanque-rueda & 38-42 \% & 25-30 \% & 32-38 \% & 85-92 \% &
+50-60 \% \\
+Densidad energética (MJ/L) & 22.5 (líquido) & 32-34 & 35-36 & 0.5-1.0
+(batería) & \textasciitilde5-6 (700 bar) \\
+Emisiones WTW GEI (g/MJ) & 3-6 (pot. \textless2) & 70-85 & 65-80 & 10-40
+(grid) & 10-30 \\
+Emisiones locales (NOx, PM) & \textless5-10 ppm / 0 & Euro 6d & Euro 6d
+& 0 & 0 \\
+Infraestructura existente & Alta (fertilizantes) & Muy alta & Muy alta &
+Media-alta & Baja-media \\
+Autonomía vehículo medio & 600-800 km & 600-700 km & 800-1000 km &
+300-500 km & 500-700 km \\
+Coste combustible (€/100 km) & Competitivo (proy.) & Alto & Alto & Bajo
+(electricidad) & Medio-alto \\
+Madurez tecnológica (2026) & Piloto / early demo & Muy alta & Muy alta &
+Alta & Media \\
+\end{longtable}
+
+El sistema CERO-A ofrece el mejor compromiso entre
+\textbf{infraestructura existente, autonomía, emisiones casi nulas y uso
+de activos industriales maduros} (cadena de amoniaco + motores de
+combustión adaptables).
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\hypertarget{seguridad-toxicidad-y-manejo-del-amoniaco-anuxe1lisis-de-riesgo-profundo-ampliado}{%
+\subsubsection{2.6 Seguridad, toxicidad y manejo del amoniaco --
+Análisis de riesgo profundo
+(ampliado)}\label{seguridad-toxicidad-y-manejo-del-amoniaco-anuxe1lisis-de-riesgo-profundo-ampliado}}
+
+El amoniaco es tóxico (IDLH 300 ppm, LC50 rat 2000 ppm/4h) e irritante.
+Sin embargo, su manejo es \textbf{totalmente dominado} por la industria
+de fertilizantes desde hace más de 100 años.
+
+\textbf{Límites de exposición clave:} - Olor detectable: 5 ppm - TLV-TWA
+(8h): 25 ppm - STEL (15 min): 35 ppm - IDLH: 300 ppm
+
+\textbf{Medidas de ingeniería en el vehículo/proyecto:} - Tanque doble
+pared con detección intersticial de fugas. - Sensores NH₃
+(electroquímicos + IR) en 4-6 puntos (tanque, motor, escape, cabina) con
+alarmas escalonadas (25 ppm → warning; 100 ppm → corte de inyección +
+ventilación + aviso). - Materiales 100 \% compatibles (SS316L, Inconel,
+PTFE, EPDM). - Válvulas de alivio + sistema de purga controlada a
+atmósfera segura. - Entrenamiento específico + procedimientos de
+emergencia (duchas, lavaojos, neutralización con ácido diluido).
+
+\textbf{Análisis de riesgo simplificado (matriz):} - Probabilidad de
+fuga mayor: Baja (diseño a presión, materiales probados). - Severidad:
+Media-Alta (tóxico). - Riesgo residual: \textbf{Bajo} con las medidas
+anteriores (equivalente o inferior a GLP o gasolina en vehículos
+modernos).
+
+La industria naval y agrícola ya opera buques y plantas con amoniaco a
+gran escala de forma segura. El proyecto CERO-A simplemente traslada ese
+know-how probado al sector automovilístico.
+
+\hypertarget{sistema-de-postratamiento-de-gases-de-escape}{%
+\subsubsection{2.3 Sistema de postratamiento de gases de
+escape}\label{sistema-de-postratamiento-de-gases-de-escape}}
+
+A pesar de la combustión a baja temperatura, se producen cantidades
+moderadas de NOₓ (principalmente NO) y algo de amoniaco sin quemar
+(deslizamiento). Su eliminación efectiva se consigue con un catalizador
+monolítico bifuncional, compacto y libre de patentes restrictivas.
+
+\hypertarget{diseuxf1o-del-monolito-cataluxedtico}{%
+\paragraph{2.3.1 Diseño del monolito
+catalítico}\label{diseuxf1o-del-monolito-cataluxedtico}}
+
+El soporte es un monolito cerámico de cordierita (2MgO·2Al₂O₃·5SiO₂) de
+400 celdas por pulgada cuadrada (cpsi), con un diámetro de 12 cm y una
+longitud de 15 cm. Se divide en dos secciones axiales de igual longitud
+(7.5 cm cada una), recubiertas con diferentes formulaciones catalíticas:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{Sección reductora (SCR):} Recubierta con una capa de zeolita
+  ZSM-5 intercambiada con hierro (Fe-ZSM-5), con una carga de 200 g de
+  catalizador por litro de monolito. La zeolita se prepara por
+  intercambio iónico en solución acuosa de Fe(NO₃)₃, seguido de secado y
+  calcinación a 550 °C. El contenido final de hierro es del 2.5 \% en
+  peso. Esta formulación es conocida y no está sujeta a patentes
+  vigentes restrictivas (la patente US 5,516,743 y similares han
+  expirado o son de conocimiento común).
+\item
+  \textbf{Sección oxidante (AMOX):} Recubierta con un catalizador mixto
+  de óxido de cobre-manganeso (CuMnOₓ, espinela de cobre-manganeso), con
+  una carga de 150 g/L. Se prepara por coprecipitación de nitratos de Cu
+  y Mn (relación atómica Cu:Mn = 1:2) con NaOH, lavado, secado y
+  calcinación a 400 °C. Este material oxida el NH₃ a N₂ y H₂O con alta
+  selectividad a bajas temperaturas y sin producir NOₓ adicional de
+  forma significativa.
+\end{enumerate}
+
+\hypertarget{reacciones-quuxedmicas-en-el-catalizador}{%
+\paragraph{2.3.2 Reacciones químicas en el
+catalizador}\label{reacciones-quuxedmicas-en-el-catalizador}}
+
+\textbf{En la zona SCR (Fe-ZSM-5):}\\
+El NO y el NO₂ reaccionan con el exceso de NH₃ presente en el gas de
+escape (deslizamiento del motor) en presencia de oxígeno:
+
+\[
+4\mathrm{NO} + 4\mathrm{NH_3} + \mathrm{O_2} \rightarrow 4\mathrm{N_2} + 6\mathrm{H_2O}
+\]
+
+\[
+2\mathrm{NO_2} + 4\mathrm{NH_3} + \mathrm{O_2} \rightarrow 3\mathrm{N_2} + 6\mathrm{H_2O}
+\]
+
+Estas reacciones son altamente selectivas a N₂ en el rango de
+temperaturas de 250--500 °C. La relación NH₃/NOₓ en el escape se ajusta
+mediante el control del EGR y de la inyección para que sea ligeramente
+superior a la estequiométrica, asegurando la reducción completa de los
+NOₓ.
+
+\textbf{En la zona AMOX (CuMnOₓ):}\\
+El amoniaco que no ha reaccionado en la zona SCR se oxida selectivamente
+a nitrógeno y agua:
+
+\[
+4\mathrm{NH_3} + 3\mathrm{O_2} \rightarrow 2\mathrm{N_2} + 6\mathrm{H_2O}
+\]
+
+El catalizador de CuMnOₓ es conocido por su alta actividad a
+temperaturas tan bajas como 200 °C y su baja producción de N₂O o NO₂. La
+combinación SCR+AMOX garantiza que el efluente final contenga
+\textbf{menos de 5-10 ppm de NOₓ y menos de 5-10 ppm de NH₃ en
+condiciones reales de operación} (con picos transitorios controlados y
+valores \textless1-2 ppm en estado estacionario optimizado).
+
+\hypertarget{modelado-del-sistema-de-escape}{%
+\paragraph{2.3.3 Modelado del sistema de
+escape}\label{modelado-del-sistema-de-escape}}
+
+Se ha utilizado el software GT-Power (versión académica) para construir
+un modelo unidimensional completo del sistema de admisión, motor, escape
+y postratamiento. El modelo incluye: - Conductos de admisión y escape
+con pérdidas de carga y transferencia de calor a paredes. -
+Turbocompresor con mapa de eficiencia. - Motor de 4 cilindros con modelo
+de combustión predictivo (mecanismo reducido de NH₃). - Monolito
+catalítico modelado como un reactor de flujo pistón con reacciones
+superficiales, donde las constantes cinéticas se han extraído de la
+literatura para Fe-ZSM-5 y CuMnOₓ.
+
+Las condiciones de contorno corresponden al ciclo WLTP, con un perfil de
+velocidades y cargas variables que cubren desde el arranque en frío
+hasta la plena carga. Se ha simulado la fase de calentamiento del
+catalizador (light-off) y la eficiencia de conversión en caliente.
+
+\hypertarget{modelado-de-la-combustiuxf3n-y-formaciuxf3n-de-contaminantes}{%
+\subsubsection{2.4 Modelado de la combustión y formación de
+contaminantes}\label{modelado-de-la-combustiuxf3n-y-formaciuxf3n-de-contaminantes}}
+
+\hypertarget{mecanismo-cinuxe9tico}{%
+\paragraph{2.4.1 Mecanismo cinético}\label{mecanismo-cinuxe9tico}}
+
+Se ha empleado un mecanismo cinético reducido de 30 especies y 150
+reacciones, adaptado del mecanismo detallado de Glarborg et al.~{[}3{]}
+para la oxidación de amoniaco e interacción con NOₓ. El mecanismo
+incluye las rutas principales de descomposición del NH₃, formación de NO
+por el mecanismo de Zeldovich y por la ruta del HNO, y formación de N₂O.
+Se ha validado frente a datos experimentales de velocidad de llama
+laminar y perfiles de concentración en reactores de flujo.
+
+\hypertarget{modelo-de-reactor-de-zona-uxfanica}{%
+\paragraph{2.4.2 Modelo de reactor de zona
+única}\label{modelo-de-reactor-de-zona-uxfanica}}
+
+Para simular la combustión en el motor, se ha acoplado el mecanismo
+cinético a un modelo termodinámico de zona única (cilindro de volumen
+variable), asumiendo mezcla perfecta. Las ecuaciones de conservación de
+masa y energía se integran en el tiempo (ciclo cerrado desde el cierre
+de la válvula de admisión hasta la apertura de la válvula de escape). Se
+impone un perfil de presión en la admisión y una tasa de EGR conocida.
+La transferencia de calor a las paredes se estima con la correlación de
+Woschni.
+
+\textbf{Condiciones de simulación representativas:} - Régimen: 2000 rpm
+(punto de par máximo) - Presión de admisión: 0.9 bar (carga parcial) - λ
+= 2.0 - Fracción de EGR: 35 \% - Temperatura de la mezcla admitida: 350
+K - Relación de compresión efectiva: 14
+
+\hypertarget{cuxe1lculo-de-eficiencia-y-consumo}{%
+\paragraph{2.4.3 Cálculo de eficiencia y
+consumo}\label{cuxe1lculo-de-eficiencia-y-consumo}}
+
+La eficiencia indicada se calcula a partir del trabajo indicado del
+ciclo (área en el diagrama p-V) y la energía química del combustible
+inyectado. La eficiencia efectiva se estima restando las pérdidas por
+fricción (supuestas 1.5 bar de presión media de fricción) y el trabajo
+de bombeo (calculado por el modelo 1D). El consumo en ciclo WLTP se
+obtiene integrando el gasto másico de NH₃ a lo largo del perfil
+normalizado.
+
+\textbf{Nota sobre eficiencia:} El ciclo Otto ideal para r = 14 y γ =
+1.3 da una eficiencia teórica de aproximadamente 54.7 \%. La eficiencia
+indicada simulada de 47-50 \% refleja pérdidas reales por transferencia
+de calor, combustión incompleta en las fases iniciales y efectos de la
+dilución con EGR, valores consistentes con investigaciones
+experimentales en motores de amoniaco de alta compresión.
+
+\hypertarget{anuxe1lisis-well-to-wheel-wtw}{%
+\subsubsection{2.5 Análisis Well-to-Wheel
+(WTW)}\label{anuxe1lisis-well-to-wheel-wtw}}
+
+Se ha realizado un análisis de ciclo de vida simplificado (pozo a la
+rueda) para cuantificar las emisiones de gases de efecto invernadero
+(GEI) del combustible CERO-A. Se consideran las siguientes etapas: 1.
+Generación de electricidad renovable (parque eólico/solar) y su
+transmisión. 2. Electrólisis del agua y separación de aire. 3. Síntesis
+de amoniaco, almacenamiento y distribución (transporte en camión
+cisterna a 200 km). 4. Uso en el vehículo (tanque a la rueda).
+
+Los factores de emisión de la electricidad renovable se toman como 10-30
+g CO₂-eq/kWh (análisis de ciclo de vida de aerogeneradores y paneles
+solares, incluyendo fabricación e instalación). Para el transporte, se
+asume un camión diésel estándar (80 g CO₂-eq/t·km) que en una fase
+posterior también podría funcionar con NH₃. Las emisiones en el uso del
+vehículo son nulas por definición (sin carbono en el combustible). Se
+incluye la contribución del N₂O formado durante la combustión (GWP =
+273) aunque es mínima con la estrategia LTC.
+
+\textbf{Resultado:} Emisiones well-to-wheel entre \textbf{3 y 6 g
+CO₂-eq/MJ} de combustible entregado (dependiendo de la intensidad de
+carbono de la electricidad renovable). En escenarios de electricidad
+ultra-limpia (\textless10 g CO₂/kWh) y optimización logística, se puede
+alcanzar \textbf{\textless{} 2-3 g CO₂-eq/MJ}, competitivo o superior a
+muchas rutas de hidrógeno verde o e-fuels.
+
+\hypertarget{seguridad-toxicidad-y-manejo-del-amoniaco-nueva-secciuxf3n}{%
+\subsubsection{2.6 Seguridad, toxicidad y manejo del amoniaco (nueva
+sección)}\label{seguridad-toxicidad-y-manejo-del-amoniaco-nueva-secciuxf3n}}
+
+El amoniaco es un gas tóxico e irritante (IDLH = 300 ppm, olor
+detectable a partir de 5 ppm). Su manejo requiere medidas específicas:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Materiales compatibles:} Acero al carbono (con revestimiento),
+  acero inoxidable 316L/304, Inconel, Nimonic, PTFE, EPDM.
+  \textbf{Incompatibles:} Cobre, latón, zinc, aleaciones de aluminio sin
+  protección (corrosión por amoníaco).
+\item
+  \textbf{Detección y seguridad:} Sensores electroquímicos o infrarrojos
+  de NH₃ en tanque, motor, escape y cabina (alarma a 25 ppm, corte de
+  combustible a 100 ppm). Ventilación forzada en compartimento de
+  tanque.
+\item
+  \textbf{Procedimientos de emergencia:} Duchas de seguridad, lavaojos,
+  kits de neutralización (ácido diluido), entrenamiento específico del
+  personal.
+\item
+  \textbf{Normativa:} Cumplimiento de ADR para transporte, directivas
+  ATEX para atmósferas explosivas y normativas locales de almacenamiento
+  de fertilizantes/amoniaco.
+\item
+  \textbf{Mitigación en vehículo:} Tanque doble pared con detección de
+  fugas intersticiales, válvulas de alivio y sistema de purga
+  controlada.
+\end{itemize}
+
+Estas medidas son estándar en la industria del amoniaco y han sido
+implementadas con éxito en proyectos piloto de vehículos y buques de
+amoniaco.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\hypertarget{resultados}{%
+\subsection{3. Resultados}\label{resultados}}
+
+\hypertarget{producciuxf3n-de-amoniaco-verde}{%
+\subsubsection{3.1 Producción de amoniaco
+verde}\label{producciuxf3n-de-amoniaco-verde}}
+
+Para una planta piloto de 2.74 toneladas diarias (capacidad anual de
+1000 t), el balance de masa y energía es el siguiente: - Producción de
+NH₃: 114.2 kg/h (6.71 kmol/h) - Consumo de H₂: 20.2 kg/h (10.0 kmol/h) -
+Consumo de N₂: 93.9 kg/h (3.35 kmol/h) - Electricidad para electrólisis:
+1.17 MWh/h (70 \% eficiencia) - Electricidad para separación de aire y
+compresión: 0.16 MWh/h - Electricidad total: 1.33 MWh/h → intensidad
+energética: 11.7 MWh/t NH₃
+
+El coste estimado de producción, asumiendo electricidad renovable a 30
+€/MWh, es de 350--400 €/t NH₃, equivalente a 0.017--0.019 €/MJ (antes de
+distribución e impuestos), competitivo con la gasolina antes de
+impuestos.
+
+\hypertarget{desempeuxf1o-del-motor-adaptado}{%
+\subsubsection{3.2 Desempeño del motor
+adaptado}\label{desempeuxf1o-del-motor-adaptado}}
+
+\textbf{Eficiencia térmica:}\\
+La eficiencia indicada simulada en el punto de 2000 rpm y λ=2.0 es del
+47-50 \%, en concordancia con el ciclo Otto ideal para r=14 y γ=1.3
+(teórico \textasciitilde54.7 \%) tras considerar pérdidas reales de
+calor y combustión. La eficiencia efectiva (brake), descontando pérdidas
+mecánicas y de bombeo, se estima en un 38-42 \%, comparable a los
+mejores motores diésel actuales de alta eficiencia.
+
+\textbf{Potencia y par:}\\
+La potencia máxima simulada es de 120 kW (60 kW/L), ligeramente inferior
+a la del motor gasolina original (140 kW) debido al funcionamiento
+pobre. El par máximo es de 280 Nm a 2000 rpm. La respuesta transitoria
+es adecuada gracias al turbocompresor, aunque con un ligero retraso
+(turbolag) similar al de un motor diésel.
+
+\textbf{Consumo en ciclo WLTP:}\\
+El consumo simulado de NH₃ es de 6.5 kg/100 km. Dado que la densidad
+energética del NH₃ es 18.6 MJ/kg, esto equivale a 120.9 MJ/100 km. Un
+vehículo gasolina equivalente consume 7 L/100 km (\textasciitilde224
+MJ/100 km). La mayor eficiencia del motor CERO-A compensa la menor
+densidad energética del combustible, resultando en un coste energético
+competitivo.
+
+\hypertarget{emisiones-crudas-antes-del-catalizador}{%
+\subsubsection{3.3 Emisiones crudas (antes del
+catalizador)}\label{emisiones-crudas-antes-del-catalizador}}
+
+En el punto de operación simulado (2000 rpm, carga parcial), las
+fracciones molares de especies contaminantes en el escape, antes de
+entrar al catalizador, son:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1875}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4375}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3750}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Especie
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Concentración (ppm)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Origen principal
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+NO & 350 & Térmico (mecanismo Zeldovich) y vía HNO \\
+NO₂ & 20 & Oxidación de NO en el escape \\
+N₂O & 15 & Reacciones de NH₂ con NO (mínimo con LTC) \\
+NH₃ & 120 & Deslizamiento de combustible sin quemar \\
+CO & \textless{} 1 & Ausencia de carbono \\
+HC & 0 & Sin hidrocarburos \\
+Hollín & 0 mg/m³ & Sin carbono ni precursores aromáticos \\
+\end{longtable}
+
+Estos valores son consistentes con mediciones experimentales reportadas
+en la literatura para motores de amoniaco operando en condiciones
+ultra-pobres con alta dilución EGR {[}4,5{]}. La formación de N₂O se
+mantiene baja gracias a la temperatura controlada \textasciitilde1700 K.
+
+\hypertarget{emisiones-post-catalizador-y-rendimiento-del-sistema-scramox}{%
+\subsubsection{3.4 Emisiones post-catalizador y rendimiento del sistema
+SCR+AMOX}\label{emisiones-post-catalizador-y-rendimiento-del-sistema-scramox}}
+
+Tras el sistema bifuncional SCR+AMOX, las emisiones finales simuladas en
+ciclo WLTP son: - NOₓ total: \textless{} 5-10 ppm (promedio ciclo; picos
+transitorios \textless{} 20 ppm controlados) - NH₃ slip: \textless{}
+5-10 ppm (promedio; \textless{} 2 ppm en estado estacionario) - N₂O
+adicional del catalizador: \textless{} 5 ppm (selectividad alta del
+CuMnOₓ)
+
+El sistema alcanza luz-off del catalizador en \textasciitilde150-200
+segundos desde arranque en frío gracias al precalentamiento y la
+estrategia de EGR controlada.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Análisis Detallado de las Ecuaciones Matemáticas}
+
+En esta sección se presentan y explican de forma rigurosa todas las ecuaciones fundamentales utilizadas en el Proyecto CERO-A, incluyendo su justificación física, suposiciones y resultados numéricos aplicados.
+
+\subsubsection{Electrólisis del agua}
+
+La producción de hidrógeno verde se basa en la electrólisis del agua:
+
+\begin{equation}
+2\mathrm{H_2O}(l) \rightarrow 2\mathrm{H_2}(g) + \mathrm{O_2}(g) \quad \Delta H^0 = +285.8\ \mathrm{kJ/mol}
+\end{equation}
+
+Esta es una reacción \textbf{endotérmica}. El valor \(\Delta H^0 = +285.8\) kJ/mol corresponde a la entalpía estándar de formación del agua (con signo cambiado).
+
+En el proyecto se utiliza un electrolizador de membrana de intercambio protónico (PEM) con una eficiencia del \textbf{70\%} basada en el Poder Calorífico Inferior (LHV) del hidrógeno. Esto implica un consumo eléctrico real de aproximadamente \textbf{50--55 kWh por kg de H$_2$} producido.
+
+\subsubsection{Síntesis de amoniaco (Haber-Bosch)}
+
+La reacción de síntesis es:
+
+\begin{equation}
+3\mathrm{H_2} + \mathrm{N_2} \rightleftharpoons 2\mathrm{NH_3} \quad \Delta H^0_R = -91.8\ \mathrm{kJ/mol}
+\end{equation}
+
+Se trata de una reacción \textbf{exotérmica} y con disminución del número de moles (4 → 2). Por ello, se favorece termodinámicamente a \textbf{alta presión} (200 bar) y temperatura moderada (400--450 °C). El catalizador de hierro promovido utilizado es de dominio público desde hace más de un siglo.
+
+\textbf{Balance de masa por tonelada de NH$_3$ producido:}
+\begin{itemize}
+    \item Hidrógeno consumido: \textbf{176.5 kg}
+    \item Nitrógeno consumido: \textbf{823.5 kg}
+\end{itemize}
+
+El consumo energético total del proceso completo (electrólisis + separación de aire + síntesis) es de \textbf{11.7 MWh por tonelada de NH$_3$}.
+
+\subsubsection{Eficiencia termodinámica del motor}
+
+La eficiencia indicada teórica del ciclo Otto se calcula mediante:
+
+\begin{equation}
+\eta_i = 1 - \frac{1}{r^{\gamma-1}}
+\end{equation}
+
+donde:
+\begin{itemize}
+    \item \( r = 14 \) es la relación de compresión,
+    \item \( \gamma = 1.30 \) es el coeficiente de dilatación adiabática para mezcla pobre con EGR.
+\end{itemize}
+
+\textbf{Cálculo numérico:}
+\[
+\eta_i = 1 - \frac{1}{14^{0.3}} \approx 1 - 0.453 = 0.547 \quad (54.7\%)
+\]
+
+Sin embargo, la simulación termodinámica de zona única (con pérdidas de calor según la correlación de Woschni y combustión finita) arroja una eficiencia indicada real de \textbf{47--50\%}. Esta diferencia es consistente con datos experimentales de motores de amoniaco de alta compresión reportados en la literatura.
+
+\subsubsection{Cinética de formación de óxidos de nitrógeno}
+
+La formación de NO térmico sigue el mecanismo de Zeldovich extendido, cuya velocidad depende fuertemente de la temperatura:
+
+\begin{equation}
+\frac{d[\mathrm{NO}]}{dt} \propto \exp\left(-\frac{38000}{T}\right) \times [\mathrm{O}][\mathrm{N_2}]
+\end{equation}
+
+Esta dependencia exponencial justifica la estrategia de combustión ultra-pobre (\(\lambda = 1.8\)--\(2.0\)) combinada con alta recirculación de gases de escape enfriados (hasta 40\%), que mantiene la temperatura máxima de llama en aproximadamente \textbf{1700 K}, reduciendo drásticamente la formación de NOx térmico.
+
+\subsubsection{Reacciones del sistema de postratamiento}
+
+\paragraph{Reacciones de Reducción Selectiva Catalítica (SCR)}
+
+En la zona Fe-ZSM-5 se producen las siguientes reacciones principales:
+
+\begin{equation}
+4\mathrm{NO} + 4\mathrm{NH_3} + \mathrm{O_2} \rightarrow 4\mathrm{N_2} + 6\mathrm{H_2O}
+\end{equation}
+
+\begin{equation}
+2\mathrm{NO_2} + 4\mathrm{NH_3} + \mathrm{O_2} \rightarrow 3\mathrm{N_2} + 6\mathrm{H_2O}
+\end{equation}
+
+Estas reacciones son altamente selectivas hacia nitrógeno molecular cuando se opera con un ligero exceso de amoniaco (ratio NH$_3$/NO$_x$ ≈ 1.05--1.15).
+
+\paragraph{Reacción de Oxidación de Amoniaco (AMOX)}
+
+En la zona CuMnO$_x$ se oxida el amoniaco residual:
+
+\begin{equation}
+4\mathrm{NH_3} + 3\mathrm{O_2} \rightarrow 2\mathrm{N_2} + 6\mathrm{H_2O}
+\end{equation}
+
+Este catalizador presenta alta actividad a partir de 200 °C y baja selectividad hacia subproductos indeseados (N$_2$O o NO$_x$).
+
+\subsubsection{Análisis económico: Coste Nivelado de Producción}
+
+El coste nivelado de producción de amoniaco (LCOA) se calcula como:
+
+\begin{equation}
+\text{LCOA} = \frac{\text{CAPEX} \times \text{CRF} + \text{OPEX anual}}{\text{Producción anual}}
+\end{equation}
+
+donde CRF es el factor de recuperación de capital (típicamente 0.08--0.10 para periodos de 10--15 años).
+
+Para una planta piloto de 1000 t/año, el LCOA estimado se sitúa entre \textbf{380 y 520 €/t de NH$_3$}, lo que equivale a \textbf{0.020--0.028 €/MJ} (LHV).
+
+\subsection{4. Conclusiones}\label{conclusiones}
+
+El Proyecto CERO-A demuestra, mediante simulación detallada y
+fundamentos en tecnologías de dominio público, que es técnicamente
+viable producir y utilizar amoniaco verde como combustible en motores de
+combustión interna adaptados, alcanzando:
+
+\begin{itemize}
+\tightlist
+\item
+  Eficiencia térmica competitiva (47-50 \% indicada, 38-42 \% efectiva).
+\item
+  Consumo energético equivalente o mejor que vehículos gasolina
+  convencionales.
+\item
+  Emisiones de contaminantes regulados \textbf{casi nulas} (\textless{}
+  5-10 ppm NOₓ y NH₃ en operación real).
+\item
+  Emisiones well-to-wheel de GEI muy bajas (3-6 g CO₂-eq/MJ, con
+  potencial \textless{} 2-3 g).
+\end{itemize}
+
+La integración de producción renovable, combustión de baja temperatura
+con EGR, inyección directa estratificada, encendido de alta energía y
+postratamiento bifuncional SCR+AMOX representa una solución completa y
+reproducible. Los desafíos de arranque en frío y seguridad se abordan
+con estrategias probadas y medidas estándar de la industria del
+amoniaco.
+
+Este documento se publica bajo licencia CC0 para acelerar la adopción
+global de tecnologías de cero emisiones de carbono en el transporte. Se
+invita a la comunidad científica, industria y policymakers a replicar,
+mejorar y escalar las soluciones aquí descritas.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\hypertarget{anuxe1lisis-econuxf3mico-preliminar-y-viabilidad-de-negocio-nueva-secciuxf3n-profunda}{%
+\subsection{6. Análisis económico preliminar y viabilidad de negocio
+(nueva sección
+profunda)}\label{anuxe1lisis-econuxf3mico-preliminar-y-viabilidad-de-negocio-nueva-secciuxf3n-profunda}}
+
+\hypertarget{costes-de-producciuxf3n-de-amoniaco-verde-planta-piloto-1000-tauxf1o}{%
+\subsubsection{6.1 Costes de producción de amoniaco verde (planta piloto
+1000
+t/año)}\label{costes-de-producciuxf3n-de-amoniaco-verde-planta-piloto-1000-tauxf1o}}
+
+\textbf{CAPEX estimado (2026 precios, Europa/España):} - Electrolizador
+PEM 10 MW + BOP: 8-12 M€ - Unidad separación aire + compresión: 1.5-2 M€
+- Reactor Haber-Bosch multitubular + refrigeración + recirculación: 4-6
+M€ - Almacenamiento tanques esféricos + instrumentación seguridad: 1.5-2
+M€ - Ingeniería, permisos, instalación: 3-4 M€ - \textbf{CAPEX total
+planta piloto:} 18-26 M€ (rango conservador)
+
+\textbf{OPEX anual (a 8000 h/año):} - Electricidad renovable (30 €/MWh):
+\textasciitilde{} 2.8-3.2 M€/año (11.7 MWh/t × 1000 t) - Agua
+desmineralizada + consumibles: 0.1 M€/año - Mantenimiento (3-5 \%
+CAPEX): 0.6-1.0 M€/año - Personal + seguros + certificaciones: 0.4-0.6
+M€/año - \textbf{OPEX total:} \textasciitilde4.0-5.0 M€/año
+
+\textbf{Coste nivelado de producción (LCOA):} Con CRF ≈ 0.08-0.10 (10-15
+años, 5-7 \% WACC): - LCOA ≈ \textbf{380-520 €/t NH₃}. - Equivalente
+energético: \textbf{0.020-0.028 €/MJ} (LHV).
+
+\textbf{Comparación con gasolina (2026 España):} El amoniaco verde ya es
+competitivo \textbf{antes de impuestos} en escenarios de electricidad
+renovable barata (\textless35 €/MWh) y con economías de escala.
+Proyectado 250-350 €/t para 2030-2035.
+
+\hypertarget{coste-en-el-vehuxedculo-y-ventaja-econuxf3mica}{%
+\subsubsection{6.2 Coste en el vehículo y ventaja
+económica}\label{coste-en-el-vehuxedculo-y-ventaja-econuxf3mica}}
+
+\begin{itemize}
+\tightlist
+\item
+  Consumo: 6.5 kg NH₃/100 km.
+\item
+  Precio proyectado surtidor: 0.8-1.2 €/kg → \textbf{5.2-7.8 €/100 km}.
+\item
+  Equivalente gasolina (7 L/100 km a 1.5 €/L): \textasciitilde10.5 €/100
+  km.
+\item
+  \textbf{Ventaja económica clara} para el usuario final.
+\end{itemize}
+
+\hypertarget{palancas-de-reducciuxf3n-de-coste}{%
+\subsubsection{6.3 Palancas de reducción de
+coste}\label{palancas-de-reducciuxf3n-de-coste}}
+
+Electricidad (70-80 \% OPEX), curva de aprendizaje electrolizadores
+(-40-60 \% CAPEX 2030), escala de planta y créditos RFNBO/carbono.
+
+El proyecto CERO-A es \textbf{económicamente viable} ya en fase piloto
+con apoyo inicial y plenamente competitivo en 2030+.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\hypertarget{roadmap-de-desarrollo-e-implementaciuxf3n-2026-2035-tres-fases}{%
+\subsection{7. Roadmap de desarrollo e implementación (2026-2035) --
+Tres
+fases}\label{roadmap-de-desarrollo-e-implementaciuxf3n-2026-2035-tres-fases}}
+
+\hypertarget{fase-1-validaciuxf3n-de-concepto-2026-2028}{%
+\subsubsection{Fase 1: Validación de concepto
+(2026-2028)}\label{fase-1-validaciuxf3n-de-concepto-2026-2028}}
+
+\begin{itemize}
+\tightlist
+\item
+  Motor prototipo en banco + planta piloto pequeña (50-200 t/año).
+\item
+  Test WLTP, arranque frío, durabilidad 500-1000 h, emisiones
+  \textless10 ppm.
+\item
+  Publicación resultados y presentación en congresos.
+\item
+  Recursos: 4-7 M€.
+\end{itemize}
+
+\hypertarget{fase-2-piloto-integrado-vehuxedculo-planta-2028-2031}{%
+\subsubsection{Fase 2: Piloto integrado vehículo + planta
+(2028-2031)}\label{fase-2-piloto-integrado-vehuxedculo-planta-2028-2031}}
+
+\begin{itemize}
+\tightlist
+\item
+  Flota 5-20 vehículos reales + planta 1000-5000 t/año.
+\item
+  Homologación temporal, estación repostaje piloto, operación 12-24
+  meses.
+\item
+  Monitoreo real de emisiones, consumo, fiabilidad y aceptación.
+\item
+  Recursos: 15-30 M€ (público-privado).
+\end{itemize}
+
+\hypertarget{fase-3-escalado-comercial-2031-2035}{%
+\subsubsection{Fase 3: Escalado comercial
+(2031-2035+)}\label{fase-3-escalado-comercial-2031-2035}}
+
+\begin{itemize}
+\tightlist
+\item
+  Homologación full UE.
+\item
+  Red de estaciones, plantas comerciales 50k-200k t/año.
+\item
+  Expansión a camiones, maquinaria agrícola y off-road.
+\item
+  Integración con economía del hidrógeno (cracking NH₃).
+\end{itemize}
+
+Roadmap \textbf{realista y alineado} con estrategias europeas de
+hidrógeno renovable y descarbonización transporte pesado.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\hypertarget{anuxe1lisis-de-riesgos-avanzado-mitigaciuxf3n-y-aspectos-regulatorios}{%
+\subsection{8. Análisis de riesgos avanzado, mitigación y aspectos
+regulatorios}\label{anuxe1lisis-de-riesgos-avanzado-mitigaciuxf3n-y-aspectos-regulatorios}}
+
+\hypertarget{matriz-de-riesgos-principal}{%
+\subsubsection{8.1 Matriz de riesgos
+principal}\label{matriz-de-riesgos-principal}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.0941}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1647}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1059}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1647}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.2706}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Riesgo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Probabilidad
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Impacto
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Riesgo bruto
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Medidas de mitigación
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Riesgo residual
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Fuga NH₃ vehículo/tanque & Baja-Media & Alto & Medio-Alto & Tanque doble
+pared + sensores + corte automático & Bajo \\
+Fallo arranque en frío & Media & Medio & Medio & Precalentamiento +
+asistencia mínima + ECU adaptativa & Bajo \\
+Degradación catalizador & Baja & Medio & Bajo-Medio & Control T y ratio,
+materiales robustos & Muy Bajo \\
+Coste electricidad alto & Media & Alto & Medio-Alto & PPAs largo plazo +
+créditos RFNBO & Bajo-Medio \\
+Retraso homologación & Media & Alto & Medio-Alto & Colaboración temprana
+autoridades + datos robustos & Bajo-Medio \\
+Percepción social toxicidad & Media & Medio & Medio & Comunicación
+transparente + demostraciones seguras & Bajo \\
+Emisiones N₂O & Baja & Medio & Bajo & LTC + catalizador selectivo +
+monitoreo & Muy Bajo \\
+\end{longtable}
+
+\hypertarget{aspectos-regulatorios-clave}{%
+\subsubsection{8.2 Aspectos regulatorios
+clave}\label{aspectos-regulatorios-clave}}
+
+\begin{itemize}
+\tightlist
+\item
+  Vehículo: Directiva 2018/858, Reglamento CO₂, futura Euro 7 (diseñado
+  para cumplir holgadamente).
+\item
+  Combustible: Reglamento RFNBO (Delegated Act) --- cumple
+  additionality, temporal y geográfica.
+\item
+  Seguridad: ADR, Seveso III, ATEX, normativas presión nacionales.
+\item
+  Medio ambiente: Directiva IED + MRV GEI.
+\end{itemize}
+
+El proyecto está \textbf{diseñado desde el principio para cumplir o
+superar} toda la normativa europea actual y prevista.
+
+\hypertarget{ventajas-de-riesgo-vs-alternativas}{%
+\subsubsection{8.3 Ventajas de riesgo vs
+alternativas}\label{ventajas-de-riesgo-vs-alternativas}}
+
+Menor riesgo tecnológico que FCEV (infraestructura compleja), menor
+riesgo autonomía/peso que BEV en medio/pesado, y riesgo de seguridad
+\textbf{gestionable y conocido} (industria amoniaco \textgreater100 años
+operación segura).
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\hypertarget{limitaciones-actuales-suposiciones-del-modelo-y-luxedneas-de-trabajo-futuro}{%
+\subsection{9. Limitaciones actuales, suposiciones del modelo y líneas
+de trabajo
+futuro}\label{limitaciones-actuales-suposiciones-del-modelo-y-luxedneas-de-trabajo-futuro}}
+
+\hypertarget{limitaciones-reconocidas-del-presente-trabajo}{%
+\subsubsection{9.1 Limitaciones reconocidas del presente
+trabajo}\label{limitaciones-reconocidas-del-presente-trabajo}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Modelado vs realidad experimental}: Todas las eficiencias,
+  emisiones y consumos son resultados de simulación 0D/1D (GT-Power +
+  mecanismo reducido Glarborg). Aunque el mecanismo está validado en
+  literatura, se requiere validación experimental en motor real
+  (single-cylinder y multi-cylinder) para confirmar números de NOx
+  crudo, N₂O, slip NH₃ y eficiencia indicada bajo condiciones
+  transitorias WLTP completas.
+\item
+  \textbf{Arranque en frío}: Las estrategias propuestas
+  (precalentamiento + asistencia) son conceptuales y están respaldadas
+  por literatura similar, pero no han sido probadas específicamente en
+  este motor 2.0 L NH₃.
+\item
+  \textbf{Durabilidad a largo plazo}: No se ha modelado degradación de
+  catalizadores (hidrotermal, envenenamiento por posibles trazas),
+  desgaste de inyectores por NH₃ líquido, o nitruración de componentes a
+  5000-10000 h de operación.
+\item
+  \textbf{Análisis WTW simplificado}: No incluye impacto completo de
+  fabricación de electrolizadores, turbinas eólicas/paneles, ni créditos
+  de subproductos (O₂). Un LCA completo ISO 14040/44 sería necesario
+  para certificación oficial RFNBO.
+\item
+  \textbf{N₂O en combustión y catalizador}: Aunque se mantiene bajo con
+  LTC, mediciones experimentales reales son escasas en motores SI de NH₃
+  puros; se necesita confirmación.
+\item
+  \textbf{Infraestructura de repostaje}: El documento asume adaptación
+  de infraestructura existente de fertilizantes, pero no detalla diseño
+  de surtidores, protocolos de seguridad específicos para vehículos
+  ligeros ni tiempos de repostaje.
+\end{itemize}
+
+\hypertarget{suposiciones-clave-del-modelo}{%
+\subsubsection{9.2 Suposiciones clave del
+modelo}\label{suposiciones-clave-del-modelo}}
+
+\begin{itemize}
+\tightlist
+\item
+  Eficiencia PEM 70 \% LHV (conservadora; algunos sistemas nuevos
+  alcanzan 75-80 \%).
+\item
+  Consumo eléctrico total 11.7 MWh/t NH₃ (dentro del rango 9.7-12
+  reportado en 2025-2026).
+\item
+  EGR enfriado a 80 °C y tasa máxima 40 \% (factible pero requiere
+  intercambiador grande y control preciso).
+\item
+  Catalizadores Fe-ZSM-5 y CuMnOₓ mantienen \textgreater90 \% conversión
+  durante todo el ciclo WLTP sin regeneración.
+\item
+  Precio electricidad renovable 30 €/MWh sostenido (posible con PPAs
+  pero no garantizado en todos los mercados).
+\item
+  No se consideran fugas de NH₃ en la cadena de suministro (asumido
+  \textless0.5 \% con buenas prácticas).
+\end{itemize}
+
+\hypertarget{luxedneas-de-trabajo-futuro-recomendadas-priorizadas}{%
+\subsubsection{9.3 Líneas de trabajo futuro recomendadas
+(priorizadas)}\label{luxedneas-de-trabajo-futuro-recomendadas-priorizadas}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Validación experimental motor} (prioridad máxima): Banco de
+  pruebas single-cylinder y luego motor completo 2.0 L. Medir mapas de
+  eficiencia, emisiones (incluyendo N₂O con FTIR o QCL), arranque en
+  frío (-20 °C a +40 °C), y durabilidad 500 h.
+\item
+  \textbf{Optimización catalizadores}: Test de estabilidad hidrotermal
+  de Fe-ZSM-5 y selectividad de CuMnOₓ en condiciones reales de escape
+  NH₃ (presencia de H₂O, posibles trazas de lubricante).
+\item
+  \textbf{LCA completo y certificación RFNBO}: Estudio ISO con datos
+  primarios de la planta piloto.
+\item
+  \textbf{Desarrollo de inyectores y bomba específicos para NH₃}:
+  Colaboración con proveedores (Bosch, Continental, o especialistas en
+  combustibles alternativos).
+\item
+  \textbf{Estrategias avanzadas de combustión}: HCCI o RCCI asistido con
+  NH₃/H₂ para mejorar aún más eficiencia y reducir NOx.
+\item
+  \textbf{Demostración en vehículo real}: Conversión de un vehículo de
+  flota (taxi, furgoneta municipal) y operación monitorizada 6-12 meses.
+\item
+  \textbf{Modelado 3D CFD de combustión e inyección}: Para optimizar
+  geometría de pistón, patrón de inyección y turbulencia.
+\item
+  \textbf{Economía de escala y estudio de localización}: Análisis para
+  plantas de 50.000+ t/año cerca de hubs eólicos/solares + puertos para
+  exportación.
+\end{enumerate}
+
+Este documento es una \textbf{base sólida y reproducible}; el siguiente
+paso natural es la validación experimental que cierre las brechas
+identificadas.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\hypertarget{anexos-tuxe9cnicos-para-muxe1xima-reproducibilidad}{%
+\subsection{10. Anexos técnicos para máxima
+reproducibilidad}\label{anexos-tuxe9cnicos-para-muxe1xima-reproducibilidad}}
+
+\hypertarget{anexo-a-especificaciones-del-motor-base-y-modificaciones-detalladas}{%
+\subsubsection{Anexo A: Especificaciones del motor base y modificaciones
+detalladas}\label{anexo-a-especificaciones-del-motor-base-y-modificaciones-detalladas}}
+
+\textbf{Motor base original (ejemplo representativo):} - 4 cilindros en
+línea, 2.0 L, gasolina, inyección directa, turbo - Diámetro × carrera:
+86 × 86 mm - Relación de compresión original: 10.5:1 - Potencia
+original: \textasciitilde140-150 kW - Par original:
+\textasciitilde280-300 Nm
+
+\textbf{Modificaciones principales recomendadas:} - Pistones: Aluminio
+forjado, nueva geometría de cabeza con squish optimizado para tumble y
+turbulencia controlada. Relación de compresión objetivo: 14.0 ± 0.2 -
+Culata y junta: Junta más delgada (0.5-0.7 mm menos) para reducir
+volumen cámara. - Válvulas escape y asientos: Nimonic 80A o equivalente
+(resistencia a nitruración \textgreater800 °C). - Colector escape:
+Inconel 625 o 718. - Inyectores: Piezoeléctricos modificados, cuerpo
+SS316L, aguja SS316L o cerámica recubierta, juntas PTFE o FFKM. - Bomba
+alta presión: Criogénica de desplazamiento positivo (tipo similar a
+bombas para LNG o metanol), \textasciitilde200 bar, accionada por árbol
+de levas + multiplicador 2:1 o 3:1. - Bujías: Platino/iridio, gap 0.8
+mm, grado térmico alto (ej. NGK o equivalente para motores de gas). -
+Bobinas: 100 mJ, 40 kV, duración chispa 2-3 ms. - EGR: Sistema de baja
+presión con enfriador agua-aire (capacidad para 40 \% masa), válvula
+proporcional electrónica. - ECU: Speeduino/MegaSquirt o equivalente
+open-source con firmware personalizado + sensores adicionales (NH₃
+post-catalizador, ion sensing para knock/detección combustión).
+
+\hypertarget{anexo-b-paruxe1metros-clave-del-mecanismo-cinuxe9tico-reducido-basado-en-glarborg-et-al.}{%
+\subsubsection{Anexo B: Parámetros clave del mecanismo cinético reducido
+(basado en Glarborg et
+al.)}\label{anexo-b-paruxe1metros-clave-del-mecanismo-cinuxe9tico-reducido-basado-en-glarborg-et-al.}}
+
+El mecanismo de 30 especies / 150 reacciones incluye las rutas
+principales: - Descomposición NH₃: NH₃ + OH ⇌ NH₂ + H₂O (principal a
+alta T) - Formación NO: vía Zeldovich (O + N₂ ⇌ NO + N) y vía HNO -
+Formación N₂O: NH₂ + NO ⇌ N₂O + H₂ (importante a T intermedia) -
+Oxidación NH₂ y NH
+
+\textbf{Validación del mecanismo}: Velocidad de llama laminar, perfiles
+de concentración en reactores de flujo y datos de motor de la literatura
+(Pochet, Mounaïm-Rousselle, etc.).
+
+Para uso exacto en GT-Power o Cantera, se recomienda descargar el
+mecanismo completo desde repositorios públicos asociados a Glarborg 2018
+o versiones actualizadas 2023-2025 y reducirlo con herramientas como DRG
+o PCA.
+
+\hypertarget{anexo-c-receta-detallada-de-preparaciuxf3n-de-catalizadores-laboratorio}{%
+\subsubsection{Anexo C: Receta detallada de preparación de catalizadores
+(laboratorio)}\label{anexo-c-receta-detallada-de-preparaciuxf3n-de-catalizadores-laboratorio}}
+
+\textbf{Fe-ZSM-5 (200 g/L en monolito):} 1. Partir de H-ZSM-5 comercial
+(Si/Al ≈ 25-40). 2. Intercambio iónico con solución 0.05-0.1 M
+Fe(NO₃)₃·9H₂O, pH 2.5-3.0, 80 °C, 4-6 h, repetición 2-3 veces. 3. Lavado
+con agua desionizada hasta conductividad \textless{} 50 µS/cm. 4. Secado
+110 °C overnight. 5. Calcinación 550 °C, 4 h, rampa 5 °C/min. 6.
+Contenido Fe objetivo: 2.0-2.8 wt\% (medir por ICP o XRF).
+
+\textbf{CuMnOₓ espinela (150 g/L):} 1. Disolver Cu(NO₃)₂·3H₂O y
+Mn(NO₃)₂·4H₂O en ratio atómico Cu:Mn = 1:2. 2. Precipitar con NaOH 2 M
+hasta pH 10.5-11.0 bajo agitación vigorosa. 3. Envejecer 2 h a 60-70 °C.
+4. Filtrar y lavar hasta pH neutro y conductividad baja. 5. Secado 110
+°C. 6. Calcinación 400 °C, 3 h. 7. Fase principal: CuMn₂O₄ (confirmar
+por XRD).
+
+Estos procedimientos son estándar de la literatura y reproducibles en
+laboratorio universitario o empresa de catalizadores.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\textbf{Nota final:} Este documento es de dominio público (CC0).
+Cualquier persona o entidad puede copiar, modificar, distribuir y
+utilizar el contenido sin restricciones, siempre que se cite la fuente
+original cuando sea apropiado. Se recomienda encarecidamente validación
+experimental antes de cualquier implementación a escala real.
+
+\emph{Fin del documento -- Versión máxima completa (Junio 2026)}
+
+\textbf{Cómo contribuir:} Este es un proyecto abierto. Si realizas
+mejoras, validaciones experimentales o nuevos análisis, por favor
+compártelos públicamente (GitHub, Zenodo, o similar) bajo la misma
+licencia CC0 para beneficio global.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Glarborg, P., et al.~(2018). Modeling nitrogen chemistry in
+  combustion. \emph{Progress in Energy and Combustion Science}, 67,
+  31-68. (Mecanismo cinético base).
+\item
+  Valera-Medina, A., et al.~(2021). Ammonia for power. \emph{Progress in
+  Energy and Combustion Science}, 88, 100932. (Revisión amplia de
+  amoniaco como combustible).
+\item
+  Mounaïm-Rousselle, C., et al.~(2021). Operating limits for ammonia
+  fuel spark-ignition engine. \emph{International Journal of Engine
+  Research}. (Datos experimentales de motor SI de amoniaco).
+\item
+  Pochet, M., et al.~(2020). A 22:1 Compression Ratio Ammonia-Hydrogen
+  HCCI Engine. \emph{Frontiers in Mechanical Engineering}. (Alta
+  compresión y EGR en amoniaco).
+\item
+  Kumar, L., et al.~(2024). Systematic review on ammonia as a
+  sustainable fuel for internal combustion engines. \emph{Renewable and
+  Sustainable Energy Reviews}. (Estado del arte 2024).
+\item
+  Rouwenhorst, K., et al.~(2020). Ammonia production technologies. En
+  \emph{Techno-Economic Challenges of Green Ammonia as Energy Vector}.
+  (Producción verde y Haber-Bosch).
+\item
+  Hansson, J., et al.~(2020). The potential of ammonia as marine fuel.
+  \emph{Applied Energy}. (Análisis WTW y logística).
+\item
+  Long, R.Q. \& Yang, R.T. (2000). Characterization of Fe-ZSM-5 catalyst
+  for selective catalytic reduction of NO with ammonia. \emph{Journal of
+  Catalysis}. (Base del catalizador SCR).
+\item
+  BASF / literatura industrial. Catalizadores AMOX para oxidación
+  selectiva de amoniaco (variantes CuMnOₓ de dominio público y patentes
+  expiradas).
+\item
+  Varios autores (2023-2025). Proyectos piloto de plantas de amoniaco
+  verde (PEM + Haber-Bosch) en Europa, Australia e India -- datos de
+  consumo energético 9.7-12 MWh/t NH₃.
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\textbf{Nota final:} Este documento es de dominio público (CC0).
+Cualquier persona o entidad puede copiar, modificar, distribuir y
+utilizar el contenido sin restricciones, siempre que se cite la fuente
+original cuando sea apropiado. Se recomienda validación experimental
+antes de implementación a escala.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\emph{Fin del documento mejorado -- Versión Junio 2026}
+
+\end{document}

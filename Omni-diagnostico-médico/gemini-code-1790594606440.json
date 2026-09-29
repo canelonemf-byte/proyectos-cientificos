@@ -1,0 +1,34 @@
+{
+  "title": "Proyecto OMNI-Q: Arquitectura Universal de Diagnóstico y Tratamiento Multimodal",
+  "description": "<p>Documentación fundacional, arquitectura de software y simulador para el ecosistema médico OMNI-Q. El sistema integra sensórica cuántica (ODMR), redes bayesianas causales y un algoritmo genético (Evo-Heal) para el diseño in-silico de tratamientos Open-Pharma, eludiendo restricciones de propiedad intelectual. El proyecto se rige por el pilar de un universo consciente, donde la resonancia atómica biológica es el fundamento de la diagnosis.</p>",
+  "access_right": "open",
+  "license": "cc-by-nc-sa-4.0",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "López Paz, Lázaro",
+      "affiliation": "Investigador Independiente, El Prat de Llobregat, Barcelona, España",
+      "role": "Project Leader / Lead Architect"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Gemini IA",
+      "affiliation": "Inteligencia Artificial",
+      "type": "Other",
+      "role": "Co-desarrollo algorítmico y estructuración de código"
+    }
+  ],
+  "keywords": [
+    "medicina_cuantica",
+    "open_pharma",
+    "inteligencia_artificial_causal",
+    "algoritmo_genetico",
+    "redes_bayesianas",
+    "computacion_post_cuantica",
+    "resonancia_atomica"
+  ],
+  "version": "1.0.0",
+  "publication_date": "2026-09-27",
+  "notes": "Pilar de desarrollo: El universo consciente a nivel atómico y subatómico."
+}

@@ -1,0 +1,23 @@
+%chk=HA_Siloxano.chk
+# B3LYP-D3BJ/6-31G(d,p) Opt Freq SCRF=(SMD,Solvent=Water) 
+
+HA-Siloxano cross-link optimization and frequency calculation for QSM project by Lazaro Lopez Paz
+
+0 1
+C   0.000000   0.000000   0.000000
+O   1.200000   0.000000   0.000000
+... [full coordinates for representative HA unit + siloxane bridge would be here; truncated for example. In real use, use full optimized starting geometry from previous step or builder]
+H   ... 
+Si  ... 
+O   ...
+[Note: Full atomic coordinates for GlcUA-GlcNAc unit + -(CH2)3-Si(CH3)2-O-Si(CH3)2-(CH3)3- bridge + hydrogens. Use GaussView or Avogadro to generate full .gjf from SMILES or PDB. This is a template.]
+
+--Link1--
+%chk=HA_Siloxano.chk
+# B3LYP-D3BJ/6-31G(d,p) Geom=AllCheck Guess=Read SCRF=(SMD,Solvent=Water) Pop=NBO
+
+Single point NBO and population analysis
+
+0 1
+
+[Same geometry]

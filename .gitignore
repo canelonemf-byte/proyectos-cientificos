@@ -1,0 +1,47 @@
+# Basura de sincronizacion (papelera de Grok/Drive)
+.trashed-*
+**/.trashed-*
+
+# Medios pesados: NO van al repo (van a LFS o a una carpeta aparte)
+*.mp4
+*.m4a
+*.mp3
+*.mpeg
+*.mov
+*.pptx
+*.pdf
+*.zip
+*.png
+*.jpg
+*.jpeg
+*.gif
+
+# Entornos y dependencias
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Salidas de simulaciones y compilados
+salidas/
+outputs/
+artifacts/
+# Salidas de LaTeX (ojo: NO se ignora *.log en general, porque los .log de
+# Gaussian/QM son datos cientificos del proyecto QSM)
+*.aux
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*_latex.log
+latex.out
+build/
+dist/
+.vercel/
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store

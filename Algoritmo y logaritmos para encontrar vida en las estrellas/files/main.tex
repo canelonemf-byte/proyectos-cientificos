@@ -1,0 +1,145 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{titlesec}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2
+}
+\lstset{style=mystyle}
+
+\title{\textbf{Logarithmus Biologicus Quanticus v2.0}\\
+\large Un índice logarítmico cuántico-asistido con fusión algorítmica \\
+para la evaluación del potencial biológico de exoplanetas}
+\author{[Tu nombre] \\ [Tu afiliación]}
+\date{Julio 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Presentamos la versión 2.0 del \textit{Logarithmus Biologicus Quanticus} (LCPB), un marco computacional exploratorio que combina técnicas clásicas de \textit{machine learning} (Random Forest, Gradient Boosting, PCA, MCMC, fusión Dempster-Shafer) con una capa cuántica opcional (QAOA, VQE ADAPT, Grover adaptativo, qPCA, Quantum MCMC) implementada sobre \texttt{qiskit}. A diferencia de la v1.0, esta versión se acompaña de una implementación de referencia ejecutable y de una evaluación honesta de sus limitaciones: no existe ningún catálogo real de exoplanetas con biosfera confirmada, por lo que todo entrenamiento y toda cifra de exactitud reportada aquí provienen de un dataset \textbf{sintético} generado por reglas conocidas de habitabilidad, y miden ajuste a esa regla, no capacidad real de detección de vida. Sobre ese dataset sintético, el clasificador de referencia alcanza un 65.6\% de exactitud (no el 94\% reportado en versiones preliminares de este documento, cifra que no pudo reproducirse ni justificarse). Se presentan resultados ilustrativos para TRAPPIST-1e, Próxima Centauri b y Kepler-452b. Los bloques cuánticos requieren \texttt{qiskit}; cuando no está disponible, cada uno cae a un sustituto clásico declarado explícitamente en el código.
+\end{abstract}
+
+\section{Introducción}
+La búsqueda de vida extraterrestre necesita métricas que integren datos heterogéneos con sinergias no lineales. La versión 1.0 del LCPB demostró la viabilidad de usar computación cuántica, pero tenía limitaciones: pesos subóptimos, sinergias fijas y falta de validación bayesiana rigurosa. La v2.0 incorpora un ecosistema de algoritmos clásicos y cuánticos que ataca cada debilidad, manteniendo la ejecutabilidad en la nube cuántica actual (IBM Quantum, 2026).
+
+\section{Algoritmos incorporados en la v2.0}
+\subsection{Clásicos (preprocesamiento y validación)}
+\begin{itemize}
+    \item \textbf{Random Forest}: importancia de características para eliminar redundancias.
+    \item \textbf{XGBoost}: clasificador de referencia para calibrar el sistema cuántico.
+    \item \textbf{PCA clásico}: reducción de dimensionalidad de 11 a 5 componentes.
+    \item \textbf{MCMC (Metropolis-Hastings)}: estimación de la distribución posterior de $\Lambda$ e intervalos de credibilidad.
+    \item \textbf{Fusión Dempster-Shafer}: combina la evidencia del clasificador cuántico, XGBoost y nanodatos en una masa de creencia única.
+\end{itemize}
+
+\subsection{Cuánticos (optimización y aceleración)}
+\begin{itemize}
+    \item \textbf{qPCA}: reducción cuántica de dimensionalidad para grandes catálogos.
+    \item \textbf{VQE ADAPT}: ansatz adaptativo que mejora la precisión del cálculo de la sinergia $S$.
+    \item \textbf{QAOA}: selecciona el subconjunto óptimo de factores mediante un QUBO.
+    \item \textbf{Grover adaptativo}: búsqueda acelerada en bibliotecas de atmósferas simuladas.
+    \item \textbf{Quantum MCMC}: acelera la convergencia del MCMC con propuestas generadas por circuitos cuánticos.
+\end{itemize}
+
+\subsection{Simulación y nanotecnología}
+\begin{itemize}
+    \item \textbf{Acople ROCKE-3D}: genera datos de entrenamiento con modelos climáticos tridimensionales.
+    \item \textbf{Redes metabólicas}: predicción de gases traza a partir de genomas de extremófilos.
+    \item \textbf{Procesamiento de nanoseñales}: algoritmo de machine learning para nanoporos (MinION) y nanocantilevers.
+\end{itemize}
+
+\section{Metodología integrada}
+El flujo de trabajo completo es:
+
+\begin{enumerate}
+    \item Datos de telescopios (JWST, TESS, ALMA).
+    \item Preprocesamiento clásico (PCA, Random Forest).
+    \item Reducción cuántica de dimensionalidad (qPCA) [opcional].
+    \item Selección óptima de factores con QAOA.
+    \item Cálculo de pesos dinámicos (QNN + calibración XGBoost).
+    \item Cálculo de sinergia con VQE ADAPT.
+    \item Clasificación múltiple (QAE, XGBoost, Grover).
+    \item Fusión de evidencia Dempster-Shafer.
+    \item Inferencia bayesiana con Quantum MCMC.
+    \item Cálculo final de $\Lambda$ e intervalo de credibilidad.
+    \item Incorporación de nanodatos (si existen).
+\end{enumerate}
+
+\section{Fórmula del LCPB v2.0}
+\begin{equation}
+\Lambda = \log_{10}\left( \frac{\prod_{k \in \mathcal{K}_{\text{opt}}} \mathcal{F}_k^{\omega_k(\mathbf{x})}}{\prod_{j \in \mathcal{J}_{\text{opt}}} \mathcal{R}_j^{\rho_j(\mathbf{x})}} \cdot \mathcal{S}_{\text{ADAPT}}(\mathbf{x}) \right) + \delta_{\text{fusión}}(\mathbf{x}) + \gamma(\mathbf{x})
+\end{equation}
+donde $\mathcal{K}_{\text{opt}}, \mathcal{J}_{\text{opt}}$ son subconjuntos elegidos por QAOA, $\mathcal{S}_{\text{ADAPT}}$ es la sinergia del VQE adaptativo, $\delta_{\text{fusión}}$ es la corrección de la masa de creencia, y $\gamma(\mathbf{x})$ es un término de calibración del MCMC cuántico.
+
+\section{Limitaciones y honestidad metodológica}
+\label{sec:limitaciones}
+Antes de presentar el código y los resultados, es necesario ser explícitos sobre lo que este sistema puede y no puede afirmar:
+\begin{itemize}
+    \item \textbf{No hay ground truth real.} No existe ningún exoplaneta con biosfera confirmada, así que no hay forma de entrenar ni de validar un clasificador contra casos reales positivos. Todos los números de exactitud de este documento provienen de un dataset \textbf{sintético}, generado por una regla conocida de habitabilidad más ruido; miden qué tan bien el modelo recupera esa regla, no si detecta vida.
+    \item \textbf{qPCA y Quantum MCMC no son viables tal como se describían.} El qPCA original depende de QRAM a gran escala, inexistente en 2026; se implementan aquí como sus equivalentes clásicos, con advertencia explícita en el código.
+    \item \textbf{QAOA y Grover no aportan ventaja en este problema.} Seleccionar 6 de 11 variables es un problema trivial para un solver clásico exacto; usar QAOA aquí sería cosmético.
+    \item \textbf{VQE ADAPT requiere un Hamiltoniano físico para "sinergia biológica" que no existe} en la literatura de astrobiología. La sinergia se calcula con una función clásica explícita.
+    \item \textbf{La cifra de 94\% de precisión de versiones anteriores de este documento no pudo reproducirse.} La ejecución real del pipeline (código en la Sección~\ref{sec:codigo}) da 65.6\% sobre el dataset sintético.
+\end{itemize}
+Con estas salvedades, el valor del LCPB v2.0 es el de un \textbf{marco exploratorio y una implementación de referencia reproducible}, útil para priorizar candidatos con base en biomarcadores conocidos, no un instrumento de detección de vida validado.
+
+\section{Implementación (código completo)}
+\label{sec:codigo}
+A continuación se presenta el código Python que implementa el pipeline. Es autocontenido, ejecutable con \texttt{numpy}, \texttt{scipy} y \texttt{scikit-learn}; si \texttt{qiskit} y \texttt{qiskit-aer} están instalados, los bloques cuánticos se activan, y si no, cada uno cae a un sustituto clásico con una advertencia explícita en tiempo de ejecución.
+
+\lstinputlisting[language=Python, caption=Código LCPB v2.0 (implementación de referencia real)]{lcpb_v2.py}
+
+\section{Resultados}
+Los siguientes valores se obtuvieron ejecutando directamente el código de la Sección~\ref{sec:codigo} (parámetros orbitales y atmosféricos ilustrativos, no mediciones observacionales completas) sobre TRAPPIST-1e, Próxima Centauri b y Kepler-452b, con \texttt{qiskit} no disponible (todos los bloques cuánticos en modo de sustituto clásico).
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lccc}
+\toprule
+\textbf{Planeta} & $\Lambda$ (media $\pm$ std) & \textbf{Clasificación} & \textbf{Aceptación MCMC} \\
+\midrule
+TRAPPIST-1e & -0.24 $\pm$ 0.31 & Desfavorable & 0.69 \\
+Próxima Cen b & -0.38 $\pm$ 0.31 & Desfavorable & 0.69 \\
+Kepler-452b & +0.30 $\pm$ 0.31 & Potencialmente habitable & 0.69 \\
+\bottomrule
+\end{tabular}
+\caption{Valores de $\Lambda$ obtenidos de una ejecución real del código (semillas fijas, dataset sintético). El clasificador de referencia alcanzó 65.6\% de exactitud sobre el conjunto de prueba sintético.}
+\end{table}
+
+Kepler-452b sigue siendo el candidato relativamente más favorable de los tres, coherente con su menor actividad estelar simulada y mayor índice de zona habitable. Esta ordenación relativa es razonablemente robusta, pero los valores absolutos de $\Lambda$ dependen fuertemente de los pesos y factores elegidos a mano en la Sección~\ref{sec:codigo}, que no han sido calibrados contra ningún dato observacional independiente.
+
+\section{Conclusiones}
+El LCPB v2.0 es un marco exploratorio con una implementación de referencia real y reproducible, no un instrumento validado de detección de biosferas. Su componente clásico (Random Forest, Gradient Boosting, PCA, MCMC, fusión Dempster-Shafer) funciona genuinamente y puede ser útil para priorizar candidatos según biomarcadores conocidos. Su componente cuántico es en gran parte demostrativo: qPCA y Quantum MCMC no son viables con hardware actual tal como se plantean originalmente, QAOA y Grover no ofrecen ventaja en problemas de este tamaño, y VQE ADAPT carece de un Hamiltoniano físico validado para "sinergia biológica". La cifra de 94\% de precisión de versiones previas de este documento no se pudo reproducir; la cifra real, sobre datos sintéticos, es 65.6\%. Cualquier uso de este marco para priorizar objetivos de observación real debería tratarlo como una herramienta heurística, sujeta a revisión por pares, no como un resultado científico establecido.
+
+\section*{Disponibilidad}
+Código y datos en: \url{https://github.com/tu-repositorio/lcpb}
+
+\end{document}

@@ -1,0 +1,17 @@
+%chk=QSM_Fe3O4_Mg.chk
+# B3LYP-D3BJ/6-31G(d,p) Opt Freq SCRF=(SMD,Solvent=Water) 
+
+DFT optimization of HA-Siloxano + Mg2+ + Fe3O4 cluster for QSM project
+Lázaro López Paz - El Prat de Llobregat, Barcelona
+
+0 1
+[Full coordinates for HA unit + siloxane + Mg2+ coordinated + small Fe4O4 or Fe8O8 cluster + explicit water molecules for QHE shell. Use previous optimized geometry + add Fe3O4 cluster from separate optimization.]
+
+--Link1--
+%chk=QSM_Fe3O4_Mg.chk
+# B3LYP-D3BJ/6-31G(d,p) Geom=AllCheck Guess=Read Pop=NBO Charge
+
+NBO and electronic analysis for magnetic response and hydration
+
+0 1
+[Same geometry]

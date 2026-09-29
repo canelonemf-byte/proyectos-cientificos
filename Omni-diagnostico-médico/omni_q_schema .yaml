@@ -1,0 +1,9 @@
+project_metadata:
+  project_id: "OMNI-Q"
+  title: "Arquitectura Universal de Diagnóstico y Tratamiento Multimodal"
+  lead_architect_and_proposer: "Lázaro López Paz"
+  co_developer_ai: "Sistema de Inteligencia Artificial"
+  status: "baseline_architecture_complete"
+  date: "2026-09-27"
+  domain: "quantum_medicine_open_pharma"
+  encryption_standard: "pqc_kyber_dilithium"

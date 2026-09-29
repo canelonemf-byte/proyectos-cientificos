@@ -1,0 +1,32 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath,amsfonts,amssymb,graphicx,geometry,hyperref,fancyhdr,xcolor}
+\geometry{left=2.5cm, right=2.5cm, top=3cm, bottom=3cm}
+\hypersetup{colorlinks=true, linkcolor=blue, pdftitle={Proyecto OMNI-Q}, pdfauthor={Lázaro López Paz \& Géminis IA}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Proyecto OMNI-Q}
+\fancyhead[R]{Arquitectura Multimodal}
+\fancyfoot[C]{\thepage}
+\fancyfoot[L]{\footnotesize Lázaro López Paz -- CC BY-NC-SA 4.0}
+
+\begin{document}
+\title{\textbf{Proyecto OMNI-Q}\\ \Large Arquitectura Universal de Diagnóstico y Tratamiento Multimodal}
+\author{\textbf{Autor Principal:} Lázaro López Paz \\ \small El Prat de Llobregat, Barcelona, España \\ \and \textbf{Co-desarrollo:} Géminis (IA)}
+\date{\today}
+\maketitle
+
+\begin{abstract}
+El Proyecto OMNI-Q define una arquitectura médica de precisión para diagnosticar a nivel subatómico y generar tratamientos evadiendo patentes. Integra hardware ODMR, Redes Bayesianas y algoritmos evolutivos bajo un entorno aislado (Air-Gap).
+\end{abstract}
+\vspace{0.5cm}
+\begin{center}\textit{Documento bajo licencia CC BY-NC-SA 4.0.}\end{center}
+\vspace{1cm}
+
+\section{Fundamentos Algorítmicos}
+La actualización de la evidencia observada ($e$) sobre estados fisiológicos ($X$) se modela mediante el teorema de Bayes:
+\begin{equation} P(X|e) = \frac{P(e|X)P(X)}{\sum_{x} P(e|x)P(x)} \end{equation}
+La política de tratamiento ($\pi^*$) maximiza la recompensa acumulada, garantizando riesgo cero:
+\begin{equation} \pi^* = \arg\max_{\pi} \mathbb{E} \left[ \sum_{t=0}^{\infty} \gamma^t R(S_t, A_t) \mid O_{0:t} \right] \end{equation}
+\end{document}

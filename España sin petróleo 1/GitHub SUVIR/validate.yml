@@ -1,0 +1,39 @@
+name: CI Validation Suite - España sin Petróleo
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+
+jobs:
+  validate:
+    name: Validar Código y Esquema de Datos
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+          pip install pandas flake8
+
+      - name: Verificación de linting y sintaxis (flake8)
+        run: |
+          # Detener la ejecución si hay errores de sintaxis Python o variables no definidas
+          flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
+          # Advertencias leves sin detener el build
+          flake8 . --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
+
+      - name: Ejecutar script de validación de dataset y app
+        run: |
+          python validate.py

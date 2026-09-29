@@ -1,0 +1,17 @@
+{
+  "proyecto": "Manhattan Project 2.0",
+  "fase": "Telemetría y Control en Tiempo Real de Celda EIT",
+  "responsable": "Lázaro López Paz (El Prat de Llobregat, Barcelona, España) e Inteligencia Artificial",
+  "linea_base_teorica": "Jack Sarfatti",
+  "metricas_actuales": {
+    "temperatura_media_k": 4.199482326740151,
+    "potencia_rf_promedio_kw": 200.10581912419883,
+    "coherencia_bec_porcentaje": 97.92031325860187,
+    "desdoblamiento_at_mhz": 258836.84625705183,
+    "entropia_subcuantica_spq": 0.05053387581026554,
+    "amplificacion_g_star_log10": 44.75424689168925,
+    "radiacion_frontera_kw_m2": 11.893742097512245
+  },
+  "estado_sistema": "OPERATIVO_AL_100_PORCIENTO",
+  "alertas_blindaje": "DENTRO_DE_PARAMETROS_SEGUROS"
+}

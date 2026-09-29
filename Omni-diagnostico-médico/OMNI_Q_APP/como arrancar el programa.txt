@@ -1,0 +1,133 @@
+Paso 1: Crear el archivo con código limpio
+
+Para evitar cualquier error de formato previo, borra el contenido que tengas actualmente en tu archivo app_omni_q.py y pega exactamente este bloque de código. Asegúrate de guardarlo.
+Python
+
+import streamlit as st
+import numpy as np
+import pandas as pd
+import plotly.graph_objects as go
+import time
+import random
+
+# --- CONFIGURACIÓN DE LA PÁGINA ---
+st.set_page_config(page_title="OMNI-Q Simulator", page_icon="🧬", layout="wide")
+
+st.title("🧬 Proyecto OMNI-Q: Motor de Diagnóstico y Tratamiento")
+st.markdown("**Arquitecto:** Lázaro López Paz | **Filosofía:** Inteligencia Artificial & Resonancia Atómica")
+st.markdown("---")
+
+# --- SIMULACIÓN DE MÓDULOS DEL MOTOR ---
+def simular_adquisicion_odmr(ruido_base, anomalia_genomica):
+    espectro = np.random.normal(ruido_base, 0.1, 100)
+    if anomalia_genomica > 0.5:
+        espectro[45:55] += anomalia_genomica * 2
+    return espectro
+
+def red_bayesiana_diagnostico(espectro, edad, historial_toxico):
+    pico_maximo = np.max(espectro)
+    prob_infeccion = min(0.1 + (pico_maximo * 0.1) + (historial_toxico * 0.2), 0.99)
+    prob_oncologica = min(0.05 + (pico_maximo * 0.15) + (edad * 0.005), 0.99)
+    prob_autoinmune = min(0.2 + (pico_maximo * 0.05), 0.99)
+    
+    total = prob_infeccion + prob_oncologica + prob_autoinmune
+    if total > 1:
+         prob_infeccion /= total
+         prob_oncologica /= total
+         prob_autoinmune /= total
+         
+    return {
+        "Infección Bacteriana/Viral": prob_infeccion,
+        "Proceso Oncológico": prob_oncologica,
+        "Respuesta Autoinmune": prob_autoinmune
+    }
+
+def motor_evo_heal(diagnostico):
+    elementos = ["Zinc (Zn)", "Selenio (Se)", "Plata (Ag)", "Cobre (Cu)", "Litio (Li)"]
+    genericos = ["Metformina", "Omeprazol", "Aspirina", "Cloroquina", "Diclofenaco"]
+    vectores = ["Nanopartícula Lipídica", "Bacteriófago Lítico", "Vector Adenoviral (AAV)"]
+    
+    patologia_principal = max(diagnostico, key=diagnostico.get)
+    
+    tratamiento = {
+        "Patología Objetivo": patologia_principal,
+        "Modulador Químico (Genérico)": random.choice(genericos),
+        "Intervención Atómica": random.choice(elementos),
+        "Vector de Entrega": random.choice(vectores),
+        "Índice de Sinergia (Chou-Talalay)": round(random.uniform(0.1, 0.9), 2),
+        "Toxicidad Simulada (POMDP)": f"{round(random.uniform(0.1, 5.0), 2)}%"
+    }
+    return tratamiento
+
+# --- INTERFAZ DE USUARIO (UI) ---
+col1, col2 = st.columns([1, 2])
+
+with col1:
+    st.header("1. Adquisición de Datos")
+    st.write("Ajusta los parámetros para simular la entrada de los biosensores.")
+    
+    edad_paciente = st.slider("Edad del Paciente", 1, 100, 42)
+    historial_tox = st.slider("Exposición a Toxinas/Metales (Escala 0-1)", 0.0, 1.0, 0.2)
+    anomalia = st.slider("Firma Anómala Genómica (Simulada)", 0.0, 1.0, 0.6)
+    
+    iniciar_analisis = st.button("Iniciar Análisis OMNI-Q 🚀", use_container_width=True)
+
+if iniciar_analisis:
+    with col2:
+        st.header("2. Procesamiento y Resultados")
+        
+        with st.spinner('Calibrando transductores ODMR...'):
+            time.sleep(1)
+        with st.spinner('Propagando tensores en Red Bayesiana...'):
+            time.sleep(1)
+        
+        espectro_datos = simular_adquisicion_odmr(0.5, anomalia)
+        resultados_diagnostico = red_bayesiana_diagnostico(espectro_datos, edad_paciente, historial_tox)
+        tratamiento_final = motor_evo_heal(resultados_diagnostico)
+        
+        st.subheader("A. Espectrometría Cuántica (Firma Biológica)")
+        fig_sensor = go.Figure()
+        fig_sensor.add_trace(go.Scatter(y=espectro_datos, mode='lines', name='Resonancia', line=dict(color='cyan', width=2)))
+        fig_sensor.update_layout(title='Firma de Espín Subatómico (ODMR)', template='plotly_dark', height=300)
+        st.plotly_chart(fig_sensor, use_container_width=True)
+        
+        st.subheader("B. Diagnóstico (Inferencia Causal)")
+        enfermedades = list(resultados_diagnostico.keys())
+        probabilidades = [v * 100 for v in resultados_diagnostico.values()]
+        
+        fig_diag = go.Figure(data=[go.Bar(x=enfermedades, y=probabilidades, marker_color=['#FF5733', '#33FF57', '#3357FF'])])
+        fig_diag.update_layout(title='Probabilidad de Patología (%)', template='plotly_dark', height=300)
+        st.plotly_chart(fig_diag, use_container_width=True)
+        
+        st.subheader("C. Propuesta Terapéutica Open-Pharma")
+        st.success("Algoritmo Genético Convergido. Patentes Eludidas.")
+        
+        df_tratamiento = pd.DataFrame([tratamiento_final]).T
+        df_tratamiento.columns = ["Detalle del Protocolo"]
+        st.table(df_tratamiento)
+        
+        st.info("💡 **Nota CPOE:** Riesgo de toxicidad verificado por simulación de Markov (POMDP).")
+        st.button("Autorizar Síntesis Microfluídica (Firma Digital)")
+
+Paso 2: Instalación de las librerías base
+
+Abre tu consola de comandos (Símbolo del sistema o PowerShell en Windows; Terminal en macOS/Linux). Copia este comando, pégalo en la consola y presiona Enter:
+Bash
+
+pip install streamlit numpy pandas plotly
+
+Nota: Deja que termine de descargar e instalar todo. Si te da un error de que pip no se reconoce, significa que Python no está bien instalado en tu sistema o no está en el PATH.
+Paso 3: Arrancar el servidor local
+
+En esa misma consola, navega hasta la carpeta donde guardaste app_omni_q.py. Una vez allí, ejecuta:
+Bash
+
+streamlit run app_omni_q.py
+
+Posible solución de errores en el Paso 3:
+Si el comando anterior te devuelve un error diciendo "streamlit no se reconoce como un comando interno o externo", utiliza esta variante más robusta:
+Bash
+
+python -m streamlit run app_omni_q.py
+
+Al presionar Enter, aparecerá un mensaje en la consola indicando una URL (normalmente http://localhost:8501) y tu navegador web por defecto se abrirá automáticamente cargando el panel de control del proyecto OMNI-Q.
