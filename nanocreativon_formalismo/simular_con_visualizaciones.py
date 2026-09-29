@@ -12,6 +12,7 @@ from typing import List, Dict, Optional
 from numpy.linalg import norm
 import json
 from datetime import datetime, timezone
+from pathlib import Path
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
@@ -376,7 +377,8 @@ def generate_visualizations(swarm: NanoCreativonSwarm, out_dir: str):
 
 if __name__ == "__main__":
     np.random.seed(42)
-    out_dir = "/home/workdir/artifacts/LECN_LLP_Unificado/nanocreativones"
+    out_dir = Path(__file__).parent / "salidas" / "simular_con_visualizaciones"  # una carpeta por script: evita que se sobrescriban entre si
+    out_dir.mkdir(parents=True, exist_ok=True)
 
     swarm = NanoCreativonSwarm(pop_size=48, mu0=0.2)
     summary = swarm.run(max_gen=120, target_fid=0.50)

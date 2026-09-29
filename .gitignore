@@ -25,6 +25,8 @@ __pycache__/
 .ipynb_checkpoints/
 
 # Salidas de simulaciones y compilados
+# Salidas de simulaciones y compilados (incluye salida/ de Sarfatti y salidas/ de nanocreativon)
+salida/
 salidas/
 outputs/
 artifacts/

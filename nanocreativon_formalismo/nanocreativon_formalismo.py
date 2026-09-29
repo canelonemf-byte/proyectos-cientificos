@@ -12,6 +12,7 @@ from typing import List, Dict, Optional
 from numpy.linalg import norm
 import json
 from datetime import datetime, timezone
+from pathlib import Path
 
 @dataclass
 class NanoCreativonState:
@@ -297,6 +298,8 @@ if __name__ == "__main__":
             "El índice de refracción efectivo tiende a valores negativos en alta fidelidad a N4."
         ]
     }
-    with open("/home/workdir/artifacts/LECN_LLP_Unificado/nanocreativones/nanocreativon_report.json", "w", encoding="utf-8") as f:
+    out_dir = Path(__file__).parent / "salidas" / "nanocreativon_formalismo"  # una carpeta por script: evita que se sobrescriban entre si
+    out_dir.mkdir(parents=True, exist_ok=True)
+    with open(out_dir / "nanocreativon_report.json", "w", encoding="utf-8") as f:
         json.dump(report, f, indent=2, ensure_ascii=False)
     print("\nReporte guardado en nanocreativon_report.json")

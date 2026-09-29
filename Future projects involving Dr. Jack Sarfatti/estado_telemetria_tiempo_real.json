@@ -13,5 +13,6 @@
     "radiacion_frontera_kw_m2": 11.893742097512245
   },
   "estado_sistema": "OPERATIVO_AL_100_PORCIENTO",
+  "aviso_integridad_cientifica": "RESULTADOS DE SIMULACIÓN CON DATOS SINTÉTICOS (np.random.seed(42)): no son mediciones ni telemetría real de ningún instrumento físico.",
   "alertas_blindaje": "DENTRO_DE_PARAMETROS_SEGUROS"
 }

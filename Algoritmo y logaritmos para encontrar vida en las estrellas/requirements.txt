@@ -1,0 +1,14 @@
+numpy
+scikit-learn
+# qiskit 2.5.2 no se puede cargar en Windows con Smart App Control activo:
+# su binario _accelerate.pyd va sin firmar y la politica lo bloquea
+# (ImportError: DLL load failed while importing _accelerate, WinError 4551).
+# Las versiones 1.4.5, 2.0.3, 2.4.1 y 2.5.1 si cargan. Por eso se fija:
+qiskit==2.5.1
+qiskit-algorithms
+# Opcionales (imports dentro de try/except, el codigo degrada con aviso):
+# qiskit-aer
+# xgboost
+# Nota: "scipy" se menciona en el docstring de files/lcpb_v2.py pero no se
+# importa en ningun archivo, por eso no se declara.
+# Instalacion: python -m pip install -r requirements.txt

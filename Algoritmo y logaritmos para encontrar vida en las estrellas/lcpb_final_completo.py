@@ -16,9 +16,15 @@ from qiskit.quantum_info import SparsePauliOp
 from qiskit.primitives import StatevectorEstimator, StatevectorSampler
 from qiskit_algorithms import VQE, IterativeAmplitudeEstimation, EstimationProblem
 from qiskit_algorithms.optimizers import COBYLA
+from qiskit_algorithms.utils import algorithm_globals
 import warnings, json
+from pathlib import Path
 warnings.filterwarnings("ignore")
 np.random.seed(42)
+# qiskit_algorithms usa su PROPIO generador aleatorio: np.random.seed(42) NO lo
+# afecta. Sin esta linea, dos ejecuciones del script dan resultados distintos
+# (E0 y Lambda cambian en cada corrida), aunque el codigo parezca determinista.
+algorithm_globals.random_seed = 42
 
 # ========== 1. Better synthetic data (more deterministic targets) ==========
 def generate_synthetic(n=3000):
@@ -105,7 +111,7 @@ def compute_S(nq=5):
             if abs(J[i,j]) > 1e-8:
                 lab = ["I"] * nq; lab[i] = "Z"; lab[j] = "Z"; pl.append(("".join(lab), float(J[i,j])))
     H = SparsePauliOp.from_list(pl)
-    est = StatevectorEstimator()
+    est = StatevectorEstimator(seed=42)
     ans = real_amplitudes(nq, reps=2)
     vqe = VQE(est, ans, COBYLA(maxiter=40))
     res = vqe.compute_minimum_eigenvalue(H)
@@ -114,7 +120,15 @@ def compute_S(nq=5):
 
 # ========== Real IAE for P ==========
 def iae_P(score, epsilon=0.05):
-    """Map score -> amplitude a=sqrt(P), then run real IterativeAmplitudeEstimation."""
+    """Map score -> amplitude a=sqrt(P), then run real IterativeAmplitudeEstimation.
+
+    AVISO DE ALCANCE (honestidad cientifica): la amplitud se codifica a partir de
+    la probabilidad CLASICA P_cl (theta = 2*arcsin(sqrt(P_cl))) y despues se
+    estima con IAE. Por eso P_est coincide con P_cl: esto es una COMPROBACION DE
+    CONSISTENCIA del circuito de estimacion, NO una ventaja cuantica ni una
+    prediccion independiente. Ademas, la incertidumbre de la Monte Carlo (n_mc)
+    se calcula con la formula clasica, no con IAE.
+    """
     P_cl = float(np.clip(1.0 / (1.0 + np.exp(-3.2 * (score + 0.75))), 0.03, 0.97))
     a = np.sqrt(P_cl)
     # Build a 1-qubit state preparation circuit that prepares amplitude a on |1>
@@ -124,7 +138,9 @@ def iae_P(score, epsilon=0.05):
     qc.ry(theta, 0)
     # EstimationProblem: good state is |1>
     problem = EstimationProblem(state_preparation=qc, objective_qubits=[0])
-    sampler = StatevectorSampler()
+    # seed=42: sin semilla, el IAE muestrea distinto en cada corrida y Lambda/P
+    # varian hasta ~0,7 % entre ejecuciones del mismo script.
+    sampler = StatevectorSampler(seed=42)
     iae = IterativeAmplitudeEstimation(epsilon_target=epsilon, alpha=0.05, sampler=sampler)
     result = iae.estimate(problem)
     P_est = float(result.estimation)
@@ -133,7 +149,8 @@ def iae_P(score, epsilon=0.05):
 def compute_delta_Q(F, R, S):
     score = np.mean(np.log(F + 1e-6)) - 0.65 * np.mean(np.log(R + 1e-6)) + 0.28 * np.log(S)
     P_iae, P_cl = iae_P(score, epsilon=0.04)
-    # Use IAE estimate
+    # Se usa la estimacion IAE. Coincide con P_cl por construccion del circuito:
+    # es una comprobacion de consistencia, no una ventaja cuantica (ver iae_P).
     P = P_iae
     delta = np.log10(P / (1.0 - P + 1e-12))
     return float(delta), float(P), float(P_cl)
@@ -180,6 +197,8 @@ if __name__ == "__main__":
     print("\nRanking:")
     for n, r in sorted(results.items(), key=lambda kv: -kv[1]["Lambda"]):
         print(f"  {n:16s} {r['Lambda']:+.3f}")
-    with open("/tmp/lcpb_final_numbers.json", "w") as f:
+    out_json = Path(__file__).with_name("lcpb_final_numbers.json")
+    out_json.parent.mkdir(parents=True, exist_ok=True)
+    with open(out_json, "w") as f:
         json.dump({k: {"Lambda": v["Lambda"], "std": v.get("std",0), "P": v["P"], "S": S, "prod_F": v["prod_F"], "prod_R": v["prod_R"]} for k,v in results.items()}, f, indent=2)
     print("Saved numbers.")

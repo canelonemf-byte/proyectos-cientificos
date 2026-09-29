@@ -10,12 +10,27 @@ import sys
 import os
 
 from fastapi.testclient import TestClient
-from quantum_blueprint_ultimate_v2 import app, init_db, SessionLocal, User, RefreshToken, issue_refresh_token, rotate_refresh_token
+from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.primitives.asymmetric import mldsa
+from quantum_blueprint_ultimate_v2 import app, Base, engine, init_db, SessionLocal, User, RefreshToken, issue_refresh_token, rotate_refresh_token
+
+
+def generar_par_mldsa():
+    """Genera un par ML-DSA-65 real y devuelve (clave pública RAW, clave privada)."""
+    clave_privada = mldsa.MLDSA65PrivateKey.generate()
+    pk_raw = clave_privada.public_key().public_bytes(
+        serialization.Encoding.Raw, serialization.PublicFormat.Raw
+    )
+    assert len(pk_raw) == 1952, len(pk_raw)
+    return pk_raw, clave_privada
 
 class TestReplayAndRevocation(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        # Crear tablas explícitamente: no depender del evento de arranque de la app
+        # (las versiones recientes de Starlette/FastAPI sólo lo ejecutan con lifespan activo).
         init_db()
+        Base.metadata.create_all(bind=engine)
         cls.client = TestClient(app)
 
     def setUp(self):
@@ -60,13 +75,17 @@ class TestReplayAndRevocation(unittest.TestCase):
         self.assertEqual(response_refresh.status_code, 401)
 
     def test_03_pqc_signature_replay_protection_headers(self):
-        """Verifica la inclusión de encabezados de soporte PQC y aislamiento de contexto en peticiones con firmas."""
-        sig_hex = "a0" * 3309
-        pk_hex = "b0" * 1952
-        
+        """Verifica que una firma ML-DSA REAL en cabeceras es aceptada y produce los encabezados PQC.
+
+        Antes esta prueba enviaba firma/clave basura del tamaño correcto y esperaba 200:
+        eso sólo era posible con el stub inseguro. Ahora las cabeceras se verifican
+        criptográficamente, así que se firma de verdad el cuerpo vacío del GET.
+        """
+        pk_raw, clave_privada = generar_par_mldsa()
+        firma = clave_privada.sign(b"")  # el GET no tiene cuerpo -> mensaje vacío
         headers = {
-            "x-ml-dsa-signature": sig_hex,
-            "x-ml-dsa-public-key": pk_hex,
+            "x-ml-dsa-signature": firma.hex(),
+            "x-ml-dsa-public-key": pk_raw.hex(),
             "x-ml-dsa-paramset": "ML-DSA-65"
         }
         

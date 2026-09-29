@@ -1,7 +1,24 @@
 import asyncio
 import time
 import httpx
+from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.primitives.asymmetric import mldsa
 from quantum_blueprint_ultimate_v2 import app, ML_DSA_PARAMS
+
+
+def generar_cabeceras_mldsa_validas(mensaje: bytes = b"") -> dict:
+    """Genera un par ML-DSA-65 real y firma el mensaje: cabeceras verificables de verdad."""
+    clave_privada = mldsa.MLDSA65PrivateKey.generate()
+    pk_raw = clave_privada.public_key().public_bytes(
+        serialization.Encoding.Raw, serialization.PublicFormat.Raw
+    )
+    firma = clave_privada.sign(mensaje)
+    return {
+        "X-ML-DSA-Signature": firma.hex(),
+        "X-ML-DSA-Public-Key": pk_raw.hex(),
+        "X-ML-DSA-ParamSet": "ML-DSA-65",
+    }
+
 
 async def run_load_test():
     print("=" * 70)
@@ -14,17 +31,16 @@ async def run_load_test():
         resp = await client.get("/qpu/status")
         print(f"\n[1] GET /qpu/status -> Status {resp.status_code}")
         
-        # 2. Petición con encabezados ML-DSA-65 válidos (3309B firma, 1952B clave pública)
-        valid_headers = {
-            "X-ML-DSA-Signature": "a1" * 3309,
-            "X-ML-DSA-Public-Key": "b2" * 1952,
-            "X-ML-DSA-ParamSet": "ML-DSA-65"
-        }
+        # 2. Petición con encabezados ML-DSA-65 REALES (firma criptográfica sobre el cuerpo vacío del GET)
+        #    Antes se usaban firma/clave basura del tamaño correcto: eso ya no se acepta.
+        valid_headers = generar_cabeceras_mldsa_validas(b"")
+        print(f"  - Par ML-DSA-65 generado en memoria; firma de {len(valid_headers['X-ML-DSA-Signature']) // 2} B "
+              f"sobre mensaje vacío (GET sin cuerpo)")
         
         start_time = time.time()
         num_requests = 100
         
-        print(f"\n[2] Ejecutando {num_requests} peticiones concurrentes con encabezados ML-DSA-65 (Total ~5.2 KB por petición)...")
+        print(f"\n[2] Ejecutando {num_requests} peticiones concurrentes con encabezados ML-DSA-65 (Total ~10.5 KB por petición)...")
         
         tasks = [client.get("/quantum/status", headers=valid_headers) for _ in range(num_requests)]
         responses = await asyncio.gather(*tasks)
@@ -52,9 +68,21 @@ async def run_load_test():
         
         blocked_count = sum(1 for r in bad_responses if r.status_code == 400)
         print(f"  - Bloqueos exitosos por tamaño erróneo (HTTP 400): {blocked_count}/20")
+
+        # 4. Prueba de rechazo de firmas del tamaño correcto pero criptográficamente basura
+        basura_headers = {
+            "X-ML-DSA-Signature": "a1" * ML_DSA_PARAMS["ML-DSA-65"]["sig_bytes"],
+            "X-ML-DSA-Public-Key": "b2" * ML_DSA_PARAMS["ML-DSA-65"]["pk_bytes"],
+            "X-ML-DSA-ParamSet": "ML-DSA-65"
+        }
+        print(f"\n[4] Ejecutando 20 peticiones concurrentes con firmas basura del tamaño FIPS 204 correcto...")
+        basura_tasks = [client.get("/quantum/status", headers=basura_headers) for _ in range(20)]
+        basura_responses = await asyncio.gather(*basura_tasks)
+        rejected_count = sum(1 for r in basura_responses if r.status_code == 401)
+        print(f"  - Rechazos criptográficos reales (HTTP 401): {rejected_count}/20")
         
     print("\n" + "=" * 70)
-    print(" RESULTADO: LA API SOPORTA ALTA CONCURRENCIA Y FIRMAS FIPS 204")
+    print(" RESULTADO: LA API VERIFICA FIRMAS FIPS 204 REALES BAJO ALTA CONCURRENCIA")
     print("=" * 70)
 
 if __name__ == "__main__":

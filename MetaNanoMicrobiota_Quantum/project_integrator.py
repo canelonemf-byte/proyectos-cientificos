@@ -27,9 +27,23 @@ from typing import List, Dict, Optional
 
 DB_NAME = "proyectos_lazaro_lopez_paz.db"
 
+def get_connection():
+    """Abre una conexión a la base de datos con las claves foráneas ACTIVADAS.
+
+    En SQLite el PRAGMA foreign_keys es POR CONEXIÓN y no se guarda en el
+    archivo .db. Por eso hay que activarlo en CADA conexión que vaya a insertar
+    o modificar datos, no solo al crear las tablas: si se activa únicamente en
+    la conexión de create_database(), las demás conexiones quedan con
+    foreign_keys=0 y aceptan filas huérfanas sin error.
+    """
+    conn = sqlite3.connect(DB_NAME)
+    conn.execute("PRAGMA foreign_keys = ON")
+    return conn
+
+
 def create_database():
     """Crea la base de datos y las tablas principales si no existen."""
-    conn = sqlite3.connect(DB_NAME)
+    conn = get_connection()
     cursor = conn.cursor()
 
     # Tabla principal de proyectos
@@ -70,10 +84,18 @@ def add_project(titulo: str, descripcion: str, tecnologias: List[str],
                 formulas_clave: List[str], aplicaciones: List[str], 
                 estado: str, documentos: List[str] = None, notas: str = "") -> int:
     """Añade un nuevo proyecto a la base de datos."""
-    conn = sqlite3.connect(DB_NAME)
+    conn = get_connection()
     cursor = conn.cursor()
 
     now = datetime.datetime.now().isoformat()
+
+    # Guarda de idempotencia: no duplicar un proyecto ya registrado con el mismo título
+    cursor.execute("SELECT id FROM proyectos WHERE titulo = ?", (titulo,))
+    existing = cursor.fetchone()
+    if existing:
+        conn.close()
+        print(f"Proyecto '{titulo}' ya existe con ID: {existing[0]} (no se duplica)")
+        return existing[0]
 
     cursor.execute('''
         INSERT INTO proyectos 
@@ -100,7 +122,7 @@ def add_project(titulo: str, descripcion: str, tecnologias: List[str],
 
 def search_projects(query: str) -> List[Dict]:
     """Busca proyectos que coincidan con la consulta (en título, descripción, tecnologías o aplicaciones)."""
-    conn = sqlite3.connect(DB_NAME)
+    conn = get_connection()
     cursor = conn.cursor()
 
     query_lower = f"%{query.lower()}%"
@@ -130,7 +152,7 @@ def search_projects(query: str) -> List[Dict]:
 
 def find_connections(project_id: int) -> List[Dict]:
     """Encuentra proyectos relacionados con uno dado."""
-    conn = sqlite3.connect(DB_NAME)
+    conn = get_connection()
     cursor = conn.cursor()
 
     cursor.execute('''
@@ -156,7 +178,7 @@ def find_connections(project_id: int) -> List[Dict]:
 
 def generate_integrated_report() -> str:
     """Genera un reporte integrado de todos los proyectos y sus conexiones."""
-    conn = sqlite3.connect(DB_NAME)
+    conn = get_connection()
     cursor = conn.cursor()
 
     cursor.execute("SELECT COUNT(*) FROM proyectos")
@@ -215,7 +237,7 @@ def initialize_with_known_projects():
         estado="implementacion_completa",
         documentos=[
             "Final_Implementation_Package_MetaNanoMicrobiota_Quantum.pdf",
-            "Patent_Draft_MetaNanoMicrobiota_Quantum_Full.pdf",
+            "Updated_Patent_Draft_MetaNanoMicrobiota_Quantum_v2.pdf",
             "MetaNanoMicrobiota_Quantum_Presentacion.pptx",
             "project_integrator.py"
         ],

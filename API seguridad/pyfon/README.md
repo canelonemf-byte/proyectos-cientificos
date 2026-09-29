@@ -19,9 +19,10 @@
    - **Simulación Cuántica**: Motor `AerSimulator` con aceleración GPU y *fallback* transparente a CPU.
 
 2. **Middleware Poscuántico ML-DSA (NIST FIPS 204)**:
-   - Validación automática de firmas digitales en los encabezados HTTP (`X-ML-DSA-Signature`, `X-ML-DSA-Public-Key`, `X-ML-DSA-ParamSet`).
-   - Verificación estricta de tamaños FIPS 204 (**ML-DSA-44**, **ML-DSA-65**, **ML-DSA-87**).
-   - Soporte para **HashML-DSA** (Pre-hash con SHA-512) para el firmado eficiente de artefactos pesados.
+   - Verificación **criptográfica real** de firmas digitales en los encabezados HTTP (`X-ML-DSA-Signature`, `X-ML-DSA-Public-Key`, `X-ML-DSA-ParamSet`) mediante `cryptography.hazmat.primitives.asymmetric.mldsa` (el mensaje firmado es el cuerpo HTTP crudo; cadena vacía en GET).
+   - Verificación estricta de tamaños FIPS 204 (**ML-DSA-44**, **ML-DSA-65**, **ML-DSA-87**) y reconstrucción de la clave pública RAW a SPKI DER.
+   - El endpoint `POST /mldsa/verify` responde **200** (firma válida), **401** (firma/mensaje no válidos), **400** (tamaños o parámetros no conformes) y **501** para HashML-DSA.
+   - **HashML-DSA NO soportado**: la librería `cryptography` instalada no expone la construcción pre-hasheada; ese modo se deniega siempre (501 en el endpoint, nunca `verified=True`).
 
 ---
 

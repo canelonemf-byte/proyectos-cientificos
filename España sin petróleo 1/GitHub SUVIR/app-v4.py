@@ -29,8 +29,8 @@ st.set_page_config(
 )
 
 BASE_DIR = Path(__file__).resolve().parent
-INVENTORY_PATH = BASE_DIR / "data" / "table_20260925.csv"
-PROJECTS_PATH = BASE_DIR / "data" / "proyectos.csv"
+INVENTORY_PATH = BASE_DIR / "table_20260925.csv"
+PROJECTS_PATH = BASE_DIR / "proyectos.csv"
 PROJECTS_ALT_PATH = BASE_DIR / "proyectos_20_completos.csv"
 PROJECTS_ALT_PATH_FALLBACK = BASE_DIR / "proyectos_ejemplo-v2.csv"
 
@@ -430,6 +430,13 @@ elif page == "I+D & Programa Cuántico":
 
 elif page == "Inventario Documental":
     st.header("📄 Inventario Documental del Proyecto")
+    if not INVENTORY_PATH.is_file():
+        st.warning(
+            f"No se encontró el inventario documental "
+            f"({INVENTORY_PATH.name}): las 4 filas que se muestran a continuación son "
+            "DATOS DE EJEMPLO, no el inventario real del proyecto. "
+            "Añade el CSV para ver el inventario auténtico."
+        )
     st.write("Consulta, filtra y exporta los recursos y documentos oficiales del repositorio.")
     
     formats = sorted(inventory["Formato"].unique()) if "Formato" in inventory.columns else []

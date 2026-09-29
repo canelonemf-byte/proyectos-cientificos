@@ -24,7 +24,8 @@
       "Marco Teórico: Gravedad de calibre conformal SO(2,4) de 15 parámetros con torsión axial totalmente antisimétrica.",
       "Amplificación Gravitatoria: Relación G*/G_N ~ 10^44.8 sobre la constante de Newton.",
       "Metrología: Sensores de átomos de Rydberg mediante EIT y desdoblamiento Autler-Townes.",
-      "Firmas Observables: Maniobras Zero-G (R_dyn ~ 11m), corrimientos Doppler inversos y radiación ionizante en la frontera de la burbuja."
+      "Firmas Observables: Maniobras Zero-G (R_dyn ~ 11m), corrimientos Doppler inversos y radiación ionizante en la frontera de la burbuja.",
+      "Aviso de integridad científica: los resultados numéricos de este proyecto (coherencia BEC, desdoblamiento Autler-Townes, log10(G*/G_N), radiación de frontera, etc.) son resultados de simulación con datos sintéticos (np.random.seed(42)), no mediciones ni telemetría real de ningún instrumento."
     ],
     "tareas": [
       {

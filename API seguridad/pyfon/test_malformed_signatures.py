@@ -81,7 +81,11 @@ class TestMalformedMLDSASignatures(unittest.TestCase):
         self.assertIn("Conjunto de parámetros no reconocido: ML-DSA-999", response.json()["detail"])
 
     def test_06_verify_endpoint_malformed_payload(self):
-        """Prueba sobre el endpoint de verificación directa /mldsa/verify con firma malformada en JSON."""
+        """Prueba sobre el endpoint de verificación directa /mldsa/verify con firma malformada en JSON.
+
+        El detalle de error del endpoint es ahora un dict con el motivo real de la
+        verificación (error/error_code) en lugar de un texto plano.
+        """
         payload = {
             "parameter_set": "ML-DSA-65",
             "public_key_hex": self.valid_pk_hex,
@@ -91,7 +95,10 @@ class TestMalformedMLDSASignatures(unittest.TestCase):
         }
         response = client.post("/mldsa/verify", json=payload)
         self.assertEqual(response.status_code, 400)
-        self.assertIn("Tamaño de firma no válido para ML-DSA-65", response.json()["detail"])
+        detalle = response.json()["detail"]
+        self.assertEqual(detalle["verified"], False)
+        self.assertEqual(detalle["error_code"], "error_tamano")
+        self.assertIn("Tamaño de firma no válido para ML-DSA-65", detalle["error"])
 
 if __name__ == "__main__":
     unittest.main()

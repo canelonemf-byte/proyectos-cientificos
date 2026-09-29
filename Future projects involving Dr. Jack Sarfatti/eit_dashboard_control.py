@@ -1,6 +1,15 @@
+# ============================================================================
+# AVISO DE INTEGRIDAD CIENTÍFICA - RESULTADOS DE SIMULACIÓN:
+# Todas las cifras de este script (coherencia BEC, desdoblamiento Autler-Townes,
+# log10(G*/G_N), radiación de frontera, etc.) son RESULTADOS DE SIMULACIÓN con
+# datos SINTÉTICOS generados por np.random.seed(42) -- NO son mediciones ni
+# telemetría real de ningún instrumento. El campo "estado_sistema" solo describe
+# el estado interno del código de simulación, no un dispositivo físico.
+# ============================================================================
 import os
 import shutil
 import json
+from pathlib import Path
 import numpy as np
 import pandas as pd
 import matplotlib
@@ -8,8 +17,8 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
 # Directorio de trabajo
-SCRATCH_DIR = "/workspace/scratch"
-OUT_DIR = "/workspace/out"
+SCRATCH_DIR = Path(__file__).parent / "salida" / "scratch"
+OUT_DIR = Path(__file__).parent / "salida" / "publicacion"
 os.makedirs(SCRATCH_DIR, exist_ok=True)
 os.makedirs(OUT_DIR, exist_ok=True)
 
@@ -136,6 +145,7 @@ status_json = {
         "radiacion_frontera_kw_m2": float(np.mean(boundary_rad))
     },
     "estado_sistema": "OPERATIVO_AL_100_PORCIENTO",
+    "aviso_integridad_cientifica": "RESULTADOS DE SIMULACIÓN CON DATOS SINTÉTICOS (np.random.seed(42)): no son mediciones ni telemetría real de ningún instrumento físico.",
     "alertas_blindaje": "DENTRO_DE_PARAMETROS_SEGUROS"
 }
 
@@ -144,7 +154,7 @@ with open(json_path, 'w', encoding='utf-8') as f:
     json.dump(status_json, f, indent=2, ensure_ascii=False)
 print(f"[OK] Estado de telemetría guardado en JSON: {json_path}")
 
-# 4. PUBLICACIÓN A /workspace/out/
+# 4. PUBLICACIÓN AL DIRECTORIO DE SALIDA LOCAL (salida/ junto a este script)
 artifacts = [
     ("panel_control_eit_telemetria.png", "panel_control_eit_telemetria.png"),
     ("telemetria_metrologia_eit_manhattan_2.csv", "telemetria_metrologia_eit_manhattan_2.csv"),
@@ -153,10 +163,16 @@ artifacts = [
 ]
 
 for src_name, out_name in artifacts:
-    src_file = os.path.join(SCRATCH_DIR, src_name)
+    # el propio script se publica desde su ubicacion real, no desde scratch/
+    if src_name == os.path.basename(__file__):
+        src_file = os.path.abspath(__file__)
+    else:
+        src_file = os.path.join(SCRATCH_DIR, src_name)
     out_file = os.path.join(OUT_DIR, out_name)
     if os.path.exists(src_file):
         shutil.copy(src_file, out_file)
         print(f"[Publicado Artifact Studio] {out_name}")
+    else:
+        print(f"[AVISO] no se publica {out_name}: no existe {src_file}")
 
 print("=== SISTEMA DE TELEMETRÍA DESPLEGADO CON ÉXITO ===")

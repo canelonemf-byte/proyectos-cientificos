@@ -37,4 +37,6 @@ Validar experimentalmente la conjetura G* mediante amplificación de espín-tors
 - Adoptar la geometría conformal SO(2,4) de 15 parámetros frente a la relatividad general Riemanniana estándar.
 
 ## Próximo Paso
-{data['proyecto']['proximo_paso']}
+Finalizar la instalación del bombeo de Floquet de 200 kW e iniciar la calibración de los sensores de átomos de Rydberg.
+
+> **Aviso de integridad científica:** los resultados numéricos asociados a este proyecto (coherencia BEC, desdoblamiento Autler-Townes, log10(G*/G_N), radiación de frontera, etc.) son **resultados de simulación con datos sintéticos** (`np.random.seed(42)`), **no mediciones** ni telemetría real de ningún instrumento.

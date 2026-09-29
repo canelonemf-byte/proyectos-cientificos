@@ -6,11 +6,9 @@ Plataforma unificada en Python y Streamlit para la gestión de proyectos energé
 
 ```text
 .
-├── app.py                      # Aplicación principal en Streamlit (usar app-v2.py)
-├── data/
-│   └── proyectos.csv          # Dataset de proyectos (usar proyectos_20_completos.csv)
-├── test_app.py                 # Pruebas unitarias (unittest)
-├── validate_dataset.py         # Suite de validación y control de calidad (validate_dataset-v2.py)
+├── app.py                      # Aplicación principal en Streamlit (versión más completa; usar esta)
+├── proyectos.csv               # Dataset de proyectos cargado por app.py (alternativas: proyectos_20_completos.csv, proyectos_ejemplo-v2.csv, proyectos_ejemplo.csv)
+├── validate_dataset.py         # Suite de validación y control de calidad
 ├── requirements.txt            # Dependencias de Python
 ├── README.md                   # Documentación del proyecto
 └── .github/

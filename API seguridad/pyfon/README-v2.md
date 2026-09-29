@@ -23,6 +23,22 @@
    - Verificación estricta de tamaños FIPS 204 (**ML-DSA-44**, **ML-DSA-65**, **ML-DSA-87**).
    - Soporte para **HashML-DSA** (Pre-hash con SHA-512) para el firmado eficiente de artefactos pesados.
 
+   > ### ⚠️ ADVERTENCIA DE SEGURIDAD — VERIFICACIÓN ML-DSA NO IMPLEMENTADA
+   > La verificación de firmas del endpoint `/mldsa/verify` la realiza
+   > `mock_mldsa_verification_engine_NO_SEGURA` (en `quantum_blueprint_ultimate_v2.py`),
+   > que es un **STUB NO SEGURO**: **no valida firmas reales**. Solo comprueba que la
+   > clave pública y la firma tengan las longitudes de la Tabla 2 de FIPS 204 y, si
+   > coinciden, devuelve `verified: true`. Cualquier par (clave, firma) aleatorio con
+   > la longitud correcta también sería aceptado, por lo que **no aporta ninguna
+   > garantía criptográfica y NO debe usarse en producción**. El middleware de
+   > encabezados (`mldsa_pqc_header_middleware`) tiene la misma limitación: solo
+   > valida tamaños. El campo `digest_sha512` de la respuesta es informativo y no
+   > interviene en el resultado. Sustitúyase por una implementación ML-DSA real
+   > (liboqs / dilithium-py / proveedor) antes de cualquier uso en producción.
+   > Además, `hash_mldsa_benchmark.py::verify_prehashed` devuelve `True` de forma
+   > incondicional si los tamaños cuadran, así que su resultado "VÁLIDA" en el
+   > benchmark tampoco es una verificación criptográfica.
+
 ---
 
 ## ⚙️ Integración Continua (CI/CD) con GitHub Actions
