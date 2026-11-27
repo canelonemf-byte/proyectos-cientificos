@@ -2,4 +2,4 @@
 
 Repositorio índice del portfolio científico de Lázaro López Paz.
 
-Estado: inicializado el 2026-10-30. Añadir aquí enlaces a los proyectos del perfil cuando se curen.
+El catálogo de proyectos y cuadernos está en [INDICE_CONSOLIDADO.md](INDICE_CONSOLIDADO.md). La cronología en JSON está en [cronologia_cuadernos.json](cronologia_cuadernos.json). No se mantiene un segundo listado aquí para no duplicar.
