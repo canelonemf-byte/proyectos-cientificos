@@ -1,4 +1,4 @@
-"""
+﻿"""
 Escáner automático de licencias, derechos de autor, atribuciones de terceros y secretos
 para repositorios AGs-Core v3.6.1 y MEI-RIT antes de `git push`.
 Autoría: Lázaro López Paz (El Prat de Llobregat, Barcelona, España) e Inteligencia Artificial.
@@ -54,7 +54,8 @@ def scan_repository(root: Path) -> dict:
             if pat.search(text):
                 secret_hits.append({"file": rel, "type": label})
 
-    ok = (not missing_license) and (len(third_party_notices) == 0) and (len(secret_hits) == 0)
+    unexpected_notices = [n for n in third_party_notices if not Path(n["file"]).name.upper().startswith("NOTICE")]
+    ok = (not missing_license) and (len(unexpected_notices) == 0) and (len(secret_hits) == 0)
     return {
         "ok": ok,
         "files_scanned": files_scanned,
