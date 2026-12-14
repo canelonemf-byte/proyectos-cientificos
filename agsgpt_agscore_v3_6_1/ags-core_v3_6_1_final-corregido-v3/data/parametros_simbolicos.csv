@@ -1,0 +1,16 @@
+variable,descripcion,valor_o_rango,unidad_si,etiqueta,estado_validacion
+a_meta,Periodo de metasuperficie MRCO v1.2,1.178e-5,m,[MODELO],Pendiente_SEM_ICFO
+f_fill,Factor de llenado geometrico,0.59,adimensional,[MODELO],Pendiente_SEM_ICFO
+h_meta,Espesor de metasuperficie,3.32e-6,m,[MODELO],Pendiente_AFM_ICFO
+t_ALD,Espesor de barrera dielectrica ALD,simbolico,m,[NO_CONFIRMADO: t_ALD],Medir_AFM_IMB_CNM
+C_ALD,Capacitancia parasita de capa ALD,simbolico,F,[NO_CONFIRMADO: C_ALD],Medir_VNA_RF
+f_RF,Frecuencia de excitacion RF,13.56e6,Hz,[MODELO],Configurado_COMSOL
+F_thrust,Empuje proyectado MEI-RIT,7.0e-4 a 1.3e-3,N,[MODELO],Validar_balanza_torsional
+Isp,Impulso especifico proyectado,2300 a 2800,s,[MODELO],Validar_Fase_4
+m_seca,Masa seca objetivo del sistema,< 0.220,kg,[MODELO],[NO_CONFIRMADO: masa_PPU]
+v_th_I2,Velocidad termica neutros I2,208,m/s,[HECHO],Fuente_COLISEUM
+v_th_I,Velocidad termica atomos I,284,m/s,[HECHO],Fuente_COLISEUM
+c1_c5_I,Coeficientes sputtering I+ sobre Mo/SiN,simbolico,mm3/C,[NO_CONFIRMADO: c1_c5_I],Calibrar_vacio
+alpha_r,Polarizabilidad efectiva transicion catalitica,simbolico,C*m^2/V,[NO_CONFIRMADO: alpha_r],[HIPOTESIS]_Bloque_A2
+K_d,Constante disociacion biosensor ALD,simbolico,mol/m^3,[NO_CONFIRMADO: K_d],[HIPOTESIS]_Bloque_B1
+qpu_shots,Numero de shots en QPU real,simbolico,adimensional,[NO_CONFIRMADO: n_shots],Modo_simulacion_hibrida

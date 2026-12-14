@@ -1,0 +1,29 @@
+groups:
+  - name: ags_core_v361_alerts
+    rules:
+      - alert: ProviderCircuitOpen
+        expr: ags_circuit_breaker_state == 2
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Disyuntor (Circuit Breaker) ABIERTO para {{ $labels.provider }}"
+          description: "El proveedor {{ $labels.provider }} superó el umbral de fallos."
+
+      - alert: AllLLMProvidersDown
+        expr: min(ags_circuit_breaker_state) == 2
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Todos los proveedores LLM están en estado OPEN"
+          description: "Ni OpenAI, ni Anthropic, ni AGsGPT+LoRA local responden."
+
+      - alert: APIDown
+        expr: up{job="ags-core-api"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "La API FastAPI de AGs-Core no responde"
+          description: "El endpoint /metrics en el puerto 8000 está inaccesible."

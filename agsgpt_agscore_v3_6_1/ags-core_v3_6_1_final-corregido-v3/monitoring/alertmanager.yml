@@ -1,0 +1,11 @@
+route:
+  receiver: "ags-webhook"
+  group_wait: 10s
+  group_interval: 1m
+  repeat_interval: 1h
+
+receivers:
+  - name: "ags-webhook"
+    webhook_configs:
+      - url: "http://ags-api:8000/health"
+        send_resolved: true
