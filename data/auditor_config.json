@@ -1,0 +1,26 @@
+{
+  "modo_duplicados": "avisar",
+  "prohibidos_heredados": [
+    "Proyecto lubricación articulaciones humanas/QSM_DFT_Simulated_Results.log",
+    "agsgpt_agscore_v3_6_1/ags-core_v3_6_1_final-corregido-v3/.env",
+    "agsgpt_agscore_v3_6_1/ags-core_v3_6_1_final-corregido-v3/ags-core_v3_6_1_final/knowledge/fusi-n-carpeta/results/.install.log",
+    "agsgpt_agscore_v3_6_1/ags-core_v3_6_1_final-corregido-v3/ags-core_v3_6_1_final/knowledge/fusi-n-carpeta/results/run.log",
+    "agsgpt_agscore_v3_6_1/ags-core_v3_6_1_final-corregido-v3/ags-core_v3_6_1_final/knowledge/fusi-n-carpeta/results/train_lowmem.log",
+    "agsgpt_agscore_v3_6_1/ags-core_v3_6_1_final-corregido-v3/ags-core_v3_6_1_final/knowledge/hybrix/drive/hybrix_events_sample.log",
+    "agsgpt_agscore_v3_6_1/ags-core_v3_6_1_final-corregido-v3/ags-core_v3_6_1_final/knowledge/hybrix/paquete/hybrix_events_sample.log",
+    "agsgpt_agscore_v3_6_1/ags-core_v3_6_1_final-corregido-v3/ags-core_v3_6_1_final/knowledge/omniscience/C-VIB-004/out/A.log",
+    "agsgpt_agscore_v3_6_1/ags-core_v3_6_1_final-corregido-v3/ags-core_v3_6_1_final/knowledge/omniscience/C-VIB-004/out/B.log",
+    "agsgpt_agscore_v3_6_1/ags-core_v3_6_1_final-corregido-v3/ags-core_v3_6_1_final/knowledge/omniscience/C-VIB-004/out/C2.log",
+    "agsgpt_agscore_v3_6_1/ags-core_v3_6_1_final-corregido-v3/ags-core_v3_6_1_final/knowledge/omniscience/C-VIB-004/out/CA.log",
+    "agsgpt_agscore_v3_6_1/ags-core_v3_6_1_final-corregido-v3/ags-core_v3_6_1_final/knowledge/omniscience/C-VIB-004/out/REP.log",
+    "agsgpt_agscore_v3_6_1/ags-core_v3_6_1_final-corregido-v3/ags-core_v3_6_1_final/knowledge/omniscience/C-VIB-004/out/eval.log",
+    "agsgpt_agscore_v3_6_1/ags-core_v3_6_1_final-corregido-v3/ags-core_v3_6_1_final/knowledge/omniscience/C-VIB-004/out/out_run_all.log",
+    "agsgpt_agscore_v3_6_1/ags-core_v3_6_1_final-corregido-v3/ags-core_v3_6_1_final/knowledge/omniscience/C-VIB-005/out/B.log",
+    "agsgpt_agscore_v3_6_1/ags-core_v3_6_1_final-corregido-v3/ags-core_v3_6_1_final/knowledge/omniscience/C-VIB-005/out/CA.log",
+    "agsgpt_agscore_v3_6_1/ags-core_v3_6_1_final-corregido-v3/ags-core_v3_6_1_final/knowledge/omniscience/C-VIB-005/out/V099.log",
+    "agsgpt_agscore_v3_6_1/ags-core_v3_6_1_final-corregido-v3/ags-core_v3_6_1_final/knowledge/omniscience/C-VIB-005/out/V101.log",
+    "agsgpt_agscore_v3_6_1/ags-core_v3_6_1_final-corregido-v3/ags-core_v3_6_1_final/knowledge/omniscience/C-VIB-005/out/eval.log",
+    "agsgpt_agscore_v3_6_1/ags-core_v3_6_1_final-corregido-v3/ags-core_v3_6_1_final/knowledge/omniscience/C-VIB-005/out_run_all.log"
+  ],
+  "exigir_etiquetas_docs": false
+}
