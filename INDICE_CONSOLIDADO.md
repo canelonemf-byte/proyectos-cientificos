@@ -6,7 +6,7 @@ Este documento es la fuente de solo lectura para el cuaderno único de NotebookL
 
 Se ha fusionado aquí, sin crear un segundo índice, la cronología de 128 cuadernos y las 7 agrupaciones del paquete `gemini_integracion_20261122`, reconciliadas con los 20 bloques de este atlas. **No incluye** PDF de Google Drive, documentos personales ni datos personales. **No cambia** permisos, no crea routines ni publica el cuaderno: eso queda para cuando Lázaro lo autorice y lo configure él.
 
-Los 59 repositorios de [canelonemf-byte](https://github.com/canelonemf-byte) están ya en público. «Abrir» aquí significa organizar, citar y advertir, no cambiar el interruptor de visibilidad.
+Los 59 repositorios de [canelonemf-byte](https://github.com/canelonemf-byte) estaban ya en público el 27-11-2026. El 17-12-2026 la cuenta tiene **62 repositorios públicos**: los 59 anteriores (con `ags-core-v3-5` renombrado a `ags-core_v3_6_1_final`), más `Android-USB-Backup-Optimizer-v3.1` (creado el 11-12-2026) y los dos repositorios creados el 16-12-2026 que se añaden en el anexo. «Abrir» aquí significa organizar, citar y advertir, no cambiar el interruptor de visibilidad.
 
 ## Cuaderno anfitrión
 
@@ -27,7 +27,7 @@ En la cronología es el n.º 127. El destino de este índice sigue llamándose �
 - **Grupo C:** se mantiene la restricción tal como está. La LICENSE de esos ocho repositorios no se ha tocado. Hay que leer el aviso de cada uno (derechos reservados, no comercial o patente).
 - **Pendiente de contraste interno** y **E0–E6 PENDIENTE DE VERIFICACIÓN:** se conservan para el contenido interno de los cuadernos y para los niveles de evidencia científica, que no se han reevaluado en esta sesión. El contraste que sí se ha hecho (MANIFEST y cruce con GitHub) aparece más abajo, con el estado real de cada elemento.
 
-Autor: Lázaro López Paz, El Prat de Llobregat, Barcelona, España, con asistencia de inteligencia artificial. Esta versión: 27 de noviembre de 2026 (Europe/Madrid, CET).
+Autor: Lázaro López Paz, El Prat de Llobregat, Barcelona, España, con asistencia de inteligencia artificial. Esta versión: 27 de noviembre de 2026 (Europe/Madrid, CET); actualización del 17 de diciembre de 2026 (Europe/Madrid, CET).
 
 ## Taxonomía única: 20 bloques y equivalencia con las 7 agrupaciones
 
@@ -35,7 +35,7 @@ La taxonomía canónica de este índice son los **20 bloques (B01–B20)**. Las 
 
 | Agrupación del paquete (7) | Dominio | Bloques canónicos (20) | Cómo se reconcilia |
 |---|---|---|---|
-| A | Núcleo AGS / Agentes / LoRa / Marco General | B17, B20, B16 | ags-core, ags-core-v3-5 y agsgpt-lora van a B17; omniscience-lora también se cita en B16; proyectos-cientificos es B20. |
+| A | Núcleo AGS / Agentes / LoRa / Marco General | B17, B20, B16 | ags-core, ags-core_v3_6_1_final (antes ags-core-v3-5) y agsgpt-lora van a B17; omniscience-lora también se cita en B16; proyectos-cientificos es B20. |
 | B | Computación cuántica, hardware, topología y seguridad postcuántica | B12, B13, B15, B19, B10, B17 | Topología y fractal → B12; arquitectura y ordenadores → B13; cifrado e inmunidad → B15; Quantum Blueprint → B19; sensores-cuanticos → B10; q-matrix → B17 (anexo del plan). |
 | C | Inteligencia artificial, redes neuronales y memoria cognitiva | B17 | nnc, red-neuronal-gpt-pytorch y los de memoria o neuromórficos caen en B17. hybrix no tiene repositorio público en GitHub (comprobado el 27-11-2026). |
 | D | Biotecnología, medicina, neurociencia y biología cuántica | B08, B07, B14, B05, B11 | Péptidos, neuro y diagnóstico → B08; microbiota → B07; FMO → B14; QSM → B05. pliegue aparece en D en el paquete de 7, pero en los 20 bloques está en B11. |
@@ -161,10 +161,11 @@ Tres repositorios están hoy en GitHub y no figuraban en las 7 agrupaciones ni e
 - [nnc](https://github.com/canelonemf-byte/nnc) — licencia: MIT; estado: grupo B; papel: satélite
   - En local se han sustituido literales de prueba por marcadores. Hay dos PDF repetidos en `docs/` y `nnc_system/docs/`; no se ha podido confirmar la autoría, así que no se ha borrado ninguno (queda pendiente).
 - [red-neuronal-gpt-pytorch](https://github.com/canelonemf-byte/red-neuronal-gpt-pytorch) — licencia: MIT; estado: grupo A; papel: satélite
-- [ags-core-v3-5](https://github.com/canelonemf-byte/ags-core-v3-5) — licencia: MIT; estado: grupo B; papel: no promocionar como canónico
+- [ags-core_v3_6_1_final](https://github.com/canelonemf-byte/ags-core_v3_6_1_final) — licencia: MIT; estado: grupo B; papel: no promocionar como canónico
+  - Nombre anterior: `ags-core-v3-5`. La URL antigua redirige al nombre actual (comprobado el 17-12-2026).
   - No es el escaparate de la plataforma IA (ese papel lo tiene agsgpt). En local se ha enmascarado una posible clave y se han retirado de `knowledge/` las copias de textos del grupo C. El historial de git sigue conservando el valor anterior: si la clave era real, hay que rotarla.
 
-*Nota de organización:* agsgpt es el de actividad más reciente (25-11-2026). ags-core-v3-5 no debe ser el escaparate hasta limpiar knowledge/ y el hallazgo de Hybrix. No borrar; no promocionar.
+*Nota de organización:* agsgpt es el de actividad más reciente (25-11-2026). ags-core_v3_6_1_final (antes ags-core-v3-5) no debe ser el escaparate hasta limpiar knowledge/ y el hallazgo de Hybrix. No borrar; no promocionar.
 
 ## B18 — Municipal El Prat
 
@@ -225,6 +226,15 @@ Estos repositorios existen y deben aparecer en el índice. Se listan junto al bl
 - [espana-sin-petroleo](https://github.com/canelonemf-byte/espana-sin-petroleo) — licencia: MIT; estado: grupo A
 - [apoquadina-3](https://github.com/canelonemf-byte/apoquadina-3) — licencia: MIT; estado: grupo A
 - [remplast-q](https://github.com/canelonemf-byte/remplast-q) — licencia: MIT; estado: grupo A
+
+### Creados después del 27-11-2026 (añadidos el 17-12-2026)
+
+Comprobados en GitHub el 17-12-2026. No estaban en el plan de 27-11-2026, así que no se les asigna bloque ni grupo A/B/C: ambos quedan **pendientes** de asignación.
+
+- [proyecto-cuantico-multiescala](https://github.com/canelonemf-byte/proyecto-cuantico-multiescala) — licencia: CC BY 4.0 (archivo LICENSE; GitHub no la detecta: NOASSERTION); estado: pendiente; descripción en GitHub: "" (sin descripción); creado: 16-12-2026 13:58 (Europe/Madrid, CET); rama por defecto: `main`; visibilidad: público; lenguaje: Python
+- [complete-quantum-multiscale-repo-with-OAM-6G-7G-maestro_multiescala](https://github.com/canelonemf-byte/complete-quantum-multiscale-repo-with-OAM-6G-7G-maestro_multiescala) — licencia: MIT (archivo LICENSE; GitHub no la detecta: NOASSERTION); estado: pendiente; descripción en GitHub: "" (sin descripción); creado: 16-12-2026 16:44 (Europe/Madrid, CET); rama por defecto: `main`; visibilidad: público; lenguaje: Python
+
+No incluido en esta actualización: [Android-USB-Backup-Optimizer-v3.1](https://github.com/canelonemf-byte/Android-USB-Backup-Optimizer-v3.1), público y creado el 11-12-2026 17:10 (Europe/Madrid, CET); su incorporación al índice queda pendiente de decisión de Lázaro.
 
 ## Contraste del paquete gemini_integracion_20261122
 
@@ -293,7 +303,7 @@ El índice del 22-11-2026 declara 59 fichas (56 repos públicos ese día, 2 solo
 | `sensores-cuanticos` | sí | pendiente | Existe en GitHub (público) el 27-11-2026. |
 | `swcnt-sintesis-quiral` | sí | pendiente | Existe en GitHub (público) el 27-11-2026. |
 | `total-quantum-immunity` | sí | pendiente | Existe en GitHub (público) el 27-11-2026. |
-| `ags-core-v3-5` | sí | pendiente | Existe en GitHub (público) el 27-11-2026. |
+| `ags-core-v3-5` | sí | pendiente | Existe en GitHub (público) el 27-11-2026. Hoy se llama `ags-core_v3_6_1_final`. |
 | `ags-core` | sí | pendiente | Existe en GitHub (público) el 27-11-2026. |
 | `omniscience-nano` | sí | pendiente | Existe en GitHub (público) el 27-11-2026. |
 | `omniscience-lora` | sí | pendiente | Existe en GitHub (público) el 27-11-2026. |
@@ -405,7 +415,7 @@ Los enlaces a NotebookLM no se han comprobado en ventana privada. El identificad
 57. 2026-10-31 19:38 (Europe/Madrid, CET) — Procesador biológico Llp — `notebooks/c336bed6-de7f-4e07-9c48-b060e822c1b8` — bloque: sin asignar — repo: — — **duplicado: título idéntico (con n.º 107)**
 58. 2026-11-10 13:39 (Europe/Madrid, CET) — 26_8_2026_Helio 3 proyectos — `notebooks/fcb254ad-9302-4678-9f98-e0754e62f567` — bloque: B01 (Helio-3 y QMC-H3) — repo: [helio3-fusion-qmc-h3](https://github.com/canelonemf-byte/helio3-fusion-qmc-h3)
 59. 2026-11-10 13:42 (Europe/Madrid, CET) — 26_8_2026_pedtidos IA — `notebooks/fd78641b-d898-4324-bda8-6b4ab3aacd98` — bloque: B08 (Péptidos y neuro) — repo: [peptidos-terapeuticos-ia](https://github.com/canelonemf-byte/peptidos-terapeuticos-ia) — **duplicado: título casi igual (con n.º 40, n.º 42)**
-60. 2026-11-10 13:47 (Europe/Madrid, CET) — ags-core-v — `notebooks/419cf1c5-f456-4bf4-9d26-5825a2c7ef68` — bloque: B17 (Plataforma IA) — repo: [ags-core-v3-5](https://github.com/canelonemf-byte/ags-core-v3-5)
+60. 2026-11-10 13:47 (Europe/Madrid, CET) — ags-core-v — `notebooks/419cf1c5-f456-4bf4-9d26-5825a2c7ef68` — bloque: B17 (Plataforma IA) — repo: [ags-core_v3_6_1_final](https://github.com/canelonemf-byte/ags-core_v3_6_1_final) (antes ags-core-v3-5)
 61. 2026-11-10 14:02 (Europe/Madrid, CET) — Algoritmo y logaritmos para encontrar vida en las estrellas — `notebooks/6d2fb69e-afc9-491c-a7ff-be727c3bd774` — bloque: B14 (Hibridación FMO-IA) — repo: [logarithmus-biologicus-quanticus](https://github.com/canelonemf-byte/logarithmus-biologicus-quanticus)
 62. 2026-11-10 14:04 (Europe/Madrid, CET) — API seguridad — `notebooks/09ce7590-5d26-4759-b681-c6257b285fa5` — bloque: B15 (Cifrado e inmunidad) — repo: [api-seguridad-postcuantica](https://github.com/canelonemf-byte/api-seguridad-postcuantica)
 63. 2026-11-10 14:13 (Europe/Madrid, CET) — ApoQuadina-3_Open — `notebooks/919fe451-4c63-4bfa-b560-3a1cd8999c91` — bloque: B20 (Atlas e integración) — repo: [apoquadina-3](https://github.com/canelonemf-byte/apoquadina-3) — **duplicado: título casi igual (con n.º 6, n.º 7)**
@@ -495,7 +505,14 @@ No se les ha dado bloque ni repositorio porque el título no apunta con claridad
 - Los PDF de nnc siguen pendientes: ni los metadatos ni el texto contienen «Lázaro López Paz», así que no se ha borrado el duplicado.
 - No se ha creado ninguna routine (en el JSON de Lázaro aparece una revisión diaria a las 09:00, tarea `bf8d8a13-e860-421e-bd15-7fc8709a0c83`; no se ha programado).
 - No se ha tocado NotebookLM ni Google Drive, ni se han cambiado permisos. La comprobación de «público de solo lectura, edición solo del propietario» en ventana privada queda para Lázaro.
-- La posible clave de Hybrix, si era real, sigue en el historial de `ags-core-v3-5` y hay que rotarla.
+- La posible clave de Hybrix, si era real, sigue en el historial de `ags-core_v3_6_1_final` (antes `ags-core-v3-5`) y hay que rotarla.
+
+## Actualización del 17-12-2026
+
+- Se añaden al anexo los dos repositorios públicos creados el 16-12-2026: `proyecto-cuantico-multiescala` y `complete-quantum-multiscale-repo-with-OAM-6G-7G-maestro_multiescala`, sin asignar a bloque (pendiente).
+- `ags-core-v3-5` se renombró a `ags-core_v3_6_1_final`; se actualizan sus referencias y se conserva el nombre anterior como nota.
+- Se detectan otros tres renombrados respecto del 27-11-2026, no modificados en esta actualización: `neuroglyq` → `Plataforma-de-Neuromodulaci-n-de-Precisi-n-NeuroGlyQ`, `q-matrix-autonomous-control` → `Plataforma_Q-MATRIX` y `quantum-blueprint` → `The-Quantum-Blueprint-Visual-Production-Guide`. Queda pendiente decidir si se actualizan.
+- No se ha tocado NotebookLM ni Google Drive.
 
 ---
 
