@@ -129,7 +129,7 @@ Tres repositorios están hoy en GitHub y no figuraban en las 7 agrupaciones ni e
 
 - [futuro-fotonica](https://github.com/canelonemf-byte/futuro-fotonica) — licencia: MIT; estado: grupo A; papel: canónico del bloque
 - [swcnt-sintesis-quiral](https://github.com/canelonemf-byte/swcnt-sintesis-quiral) — licencia: MIT; estado: grupo B; papel: satélite
-- [canelone-mf-ordenador-cuantico](https://github.com/canelonemf-byte/canelone-mf-ordenador-cuantico) — licencia: MIT; estado: grupo A; papel: satélite
+- [Proyecto-Helios-Aether-Una_hoja_de_ruta_para_la_computacion_cuntica_topologica](https://github.com/canelonemf-byte/Proyecto-Helios-Aether-Una_hoja_de_ruta_para_la_computacion_cuntica_topologica) — licencia: MIT; estado: grupo A; papel: satélite
 - [next-gen-quantum-architecture](https://github.com/canelonemf-byte/next-gen-quantum-architecture) — licencia: MIT; estado: grupo A; papel: satélite
 - [ld-chip](https://github.com/canelonemf-byte/ld-chip) — licencia: MIT; estado: grupo A; papel: satélite
 
@@ -255,7 +255,7 @@ El índice del 22-11-2026 declara 59 fichas (56 repos públicos ese día, 2 solo
 | `apoquadina-3` | sí | pendiente | Existe en GitHub (público) el 27-11-2026. |
 | `atlas0-ordenador2-6-x-10` | sí | pendiente | Existe en GitHub (público) el 27-11-2026. |
 | `atomvisor-microscopio-atomos` | sí | pendiente | Existe en GitHub (público) el 27-11-2026. |
-| `canelone-mf-ordenador-cuantico` | sí | pendiente | Existe en GitHub (público) el 27-11-2026. |
+| `Proyecto-Helios-Aether-Una_hoja_de_ruta_para_la_computacion_cuntica_topologica` | sí | pendiente | Existe en GitHub (público) el 27-11-2026. |
 | `cero-a-amoniaco` | sí | pendiente | Existe en GitHub (público) el 27-11-2026. |
 | `control-tiempo-gravedad` | sí | pendiente | Existe en GitHub (público) el 27-11-2026. |
 | `cymaquantum-resonator` | sí | pendiente | Existe en GitHub (público) el 27-11-2026. |
@@ -390,7 +390,7 @@ Los enlaces a NotebookLM no se han comprobado en ventana privada. El identificad
 32. 2026-07-16 16:10 (Europe/Madrid, CEST) — Optimización de Eficiencia Fotónica y Algoritmo MRCO en Python — `notebooks/d654f69b-f309-4a78-8037-7fc7e1644918` — bloque: B13 (Fotónica y arquitectura cuántica) — repo: [futuro-fotonica](https://github.com/canelonemf-byte/futuro-fotonica)
 33. 2026-07-16 20:09 (Europe/Madrid, CEST) — MEI-RIT: Propulsión de Iones con Yodo y Metasuperficies Optimizadas — `notebooks/6f494167-6144-43a3-b3f7-7f6fdd1a1170` — bloque: B03 (Propulsión MEI-RIT) — repo: [mei-rit-propulsion](https://github.com/canelonemf-byte/mei-rit-propulsion)
 34. 2026-07-22 00:09 (Europe/Madrid, CEST) — CERO-N.Q. Quantum Essence: Documento Técnico de Formulación 3.0 — `notebooks/13c716f6-c0f5-4fb4-88f5-2dfaa12588d8` — bloque: sin asignar — repo: —
-35. 2026-07-23 19:26 (Europe/Madrid, CEST) — Canelone.mf Research Edition: Entorno de Programación y Mitigación Cuántica — `notebooks/8494a3ec-d3b1-4ecb-ad0b-0325dc4cd921` — bloque: B13 (Fotónica y arquitectura cuántica) — repo: [canelone-mf-ordenador-cuantico](https://github.com/canelonemf-byte/canelone-mf-ordenador-cuantico)
+35. 2026-07-23 19:26 (Europe/Madrid, CEST) — Canelone.mf Research Edition: Entorno de Programación y Mitigación Cuántica — `notebooks/8494a3ec-d3b1-4ecb-ad0b-0325dc4cd921` — bloque: B13 (Fotónica y arquitectura cuántica) — repo: [Proyecto-Helios-Aether-Una_hoja_de_ruta_para_la_computacion_cuntica_topologica](https://github.com/canelonemf-byte/Proyecto-Helios-Aether-Una_hoja_de_ruta_para_la_computacion_cuntica_topologica)
 36. 2026-07-26 17:00 (Europe/Madrid, CEST) — Logaritmo Evolutivo Cuántico-Nanotecnológico Lázaro López Paz — `notebooks/1ef5a58c-bd39-4074-a9ee-84ebf4cdce00` — bloque: B13 (Fotónica y arquitectura cuántica) — repo: [lecn-llp-evolucion-cuantica](https://github.com/canelonemf-byte/lecn-llp-evolucion-cuantica) — **duplicado: título casi igual (con n.º 87)**
 37. 2026-07-27 15:49 (Europe/Madrid, CEST) — Logarithmus Biologicus Quanticus: Evaluación del Potencial Biológico Exoplanetario — `notebooks/54e827ad-0953-4d01-a845-0414ab39965b` — bloque: B14 (Hibridación FMO-IA) — repo: [logarithmus-biologicus-quanticus](https://github.com/canelonemf-byte/logarithmus-biologicus-quanticus) — **duplicado: título casi igual (con n.º 86)**
 38. 2026-07-30 16:44 (Europe/Madrid, CEST) — Sensor Cuántico para Neurociencia y Cardiología: Diseño y Aplicación — `notebooks/f6ec9277-6740-4365-ba08-31b3d64ef8ac` — bloque: B10 (Sensores y LD-Chip) — repo: [sensores-cuanticos](https://github.com/canelonemf-byte/sensores-cuanticos) — **duplicado: título casi igual (con n.º 116)**
@@ -454,7 +454,7 @@ Los enlaces a NotebookLM no se han comprobado en ventana privada. El identificad
 96. 2026-11-10 15:35 (Europe/Madrid, CET) — La convergencia de metasuperficies, mecánica cuántica y biotecnología — `notebooks/1d0b8ade-64bf-4b81-b542-d06b5c5f4b10` — bloque: sin asignar — repo: —
 97. 2026-11-10 15:37 (Europe/Madrid, CET) — Omni-diagnostico-médico — `notebooks/94b7bffa-0239-4f4f-b90e-bef2c643b6cf` — bloque: B08 (Péptidos y neuro) — repo: [omni-diagnostico-medico](https://github.com/canelonemf-byte/omni-diagnostico-medico) — **duplicado: título casi igual (con n.º 52)**
 98. 2026-11-10 15:45 (Europe/Madrid, CET) — OMNISCIENCE_PUBLICACION — `notebooks/5985e522-80ec-4b64-b503-ea8d8f0bf284` — bloque: B16 (OMNISCIENCE) — repo: [omniscience](https://github.com/canelonemf-byte/omniscience)
-99. 2026-11-10 15:47 (Europe/Madrid, CET) — Ordenador cuántico — `notebooks/29bde543-cfd9-4207-93ed-6283c4fc226a` — bloque: B13 (Fotónica y arquitectura cuántica) — repo: [canelone-mf-ordenador-cuantico](https://github.com/canelonemf-byte/canelone-mf-ordenador-cuantico)
+99. 2026-11-10 15:47 (Europe/Madrid, CET) — Ordenador cuántico — `notebooks/29bde543-cfd9-4207-93ed-6283c4fc226a` — bloque: B13 (Fotónica y arquitectura cuántica) — repo: [Proyecto-Helios-Aether-Una_hoja_de_ruta_para_la_computacion_cuntica_topologica](https://github.com/canelonemf-byte/Proyecto-Helios-Aether-Una_hoja_de_ruta_para_la_computacion_cuntica_topologica)
 100. 2026-11-10 15:48 (Europe/Madrid, CET) — Ordenador híbrido 08 de septiembre 2026 — `notebooks/a115b6f1-d0b5-4ba0-9c74-66c82e59ea0b` — bloque: B13 (Fotónica y arquitectura cuántica) — repo: [ordenador-hibrido-no-binario](https://github.com/canelonemf-byte/ordenador-hibrido-no-binario) — **duplicado: título casi igual (con n.º 46)**
 101. 2026-11-10 15:48 (Europe/Madrid, CET) — Oxido nitrico MetaNO Quantum Patch v2 — `notebooks/a8aef641-9fab-4692-a127-ace644a2b324` — bloque: B06 (MetaNO) — repo: [metano-oxido-nitrico](https://github.com/canelonemf-byte/metano-oxido-nitrico) — **duplicado: título casi igual (con n.º 24, n.º 102)**
 102. 2026-11-10 15:49 (Europe/Madrid, CET) — Oxido nítrico proyecto — `notebooks/abb6ed5e-985e-46e0-a689-cef3ee4139a6` — bloque: B06 (MetaNO) — repo: [metano-oxido-nitrico](https://github.com/canelonemf-byte/metano-oxido-nitrico) — **duplicado: título casi igual (con n.º 24, n.º 101)**
