@@ -47,3 +47,7 @@ dist/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Secretos y variables de entorno
+.env
+*.env

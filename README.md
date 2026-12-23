@@ -1,6 +1,6 @@
 # Proyectos científicos — código y fuentes
 
-Repositorio **solo-código**: contiene el código, el LaTeX, los datos y la documentación ofimática ligera de los 56 proyectos de `C:\Users\lp-la\Desktop\proyectos cientificos`.
+Repositorio **solo-código**: contiene el código, el LaTeX, los datos y la documentación ofimática ligera de los 56 proyectos de `C:\Users\<USUARIO>\Desktop\proyectos cientificos`.
 
 Los medios pesados (vídeo, PDF exportado, PPTX, ZIP) **no están aquí**: se gestionan aparte o vía Git LFS según `.gitattributes`. El repo original pesa 24,7 GB y su historial de git (7,7 GB) no es publicable porque contiene objetos de más de 100 MB, que GitHub rechaza.
 
@@ -76,3 +76,7 @@ Los medios pesados (vídeo, PDF exportado, PPTX, ZIP) **no están aquí**: se ge
 - **VACIO**: carpeta sin material propio.
 
 El inventario detallado (stack, punto de entrada, dependencias, TODO, errores) está en `INVENTARIO.md` y `inventario.xlsx`.
+
+## Autoría
+
+Lázaro López Paz, El Prat de Llobregat, Barcelona, España, con asistencia de IA (ORCID: [0000-0001-8601-1963](https://orcid.org/0000-0001-8601-1963)).

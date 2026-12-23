@@ -1,4 +1,4 @@
-﻿"""
+"""
 Escáner automático de licencias, derechos de autor, atribuciones de terceros y secretos
 para repositorios AGs-Core v3.6.1 y MEI-RIT antes de `git push`.
 Autoría: Lázaro López Paz (El Prat de Llobregat, Barcelona, España) e Inteligencia Artificial.
